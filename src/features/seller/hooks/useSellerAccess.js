@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 /** Leaves the seller area when an admin removes this seller. */
 export default function useSellerAccess() {
     const navigate = useNavigate();
-    useSocketEvent("remove_creator", () => navigate("/"));
+    useLiveEvent("remove_creator", () => navigate("/"));
 }

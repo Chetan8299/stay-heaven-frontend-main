@@ -6,7 +6,7 @@ import {
     replaceBooking,
     setBookings,
 } from "@/features/bookings/state/bookingsSlice";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function usePreviousBookings() {
     const user = useSelector((state) => state.user.userData);
@@ -21,10 +21,10 @@ export default function usePreviousBookings() {
 
     // Hotel owners and admins also receive these events, so keep only orders
     // this user made.
-    useSocketEvent("order_is_created", ({ order }) => {
+    useLiveEvent("order_is_created", ({ order }) => {
         if (order.customer === user._id) dispatch(addBooking(order));
     });
-    useSocketEvent("order_is_accepted_or_rejected", (order) =>
+    useLiveEvent("order_is_accepted_or_rejected", (order) =>
         dispatch(replaceBooking(order)),
     );
 

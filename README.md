@@ -39,13 +39,13 @@ Built by **Harsh Shukla**, **Meet**, and **Chetan**, this project encapsulates t
 - **Redis** for caching and fast data retrieval.
   
 **Additional Tools**:
-- **Socket.io** for real-time updates and communication.
+- **Server-Sent Events (SSE)** for real-time updates.
 - **Razorpay** for secure payment processing.
 - **Lucid** for enhanced icons and visuals.
 
 ## 📊 Real-Time Features
 
-- **Instant updates** across the platform through **Socket.io**.
+- **Instant updates** across the platform through **Server-Sent Events**.
 - **Live status tracking** for bookings, property listings, and admin approvals.
 - **Graphical representations** in dashboards for quick data analysis.
 
@@ -56,7 +56,7 @@ Built by **Harsh Shukla**, **Meet**, and **Chetan**, this project encapsulates t
    - Backend: [Link to Back-end GitHub Repo](https://github.com/Chetan8299/stay-heaven-backend)
 
 2. **Setup Environment Variables**: 
-   - Configure `.env` files for both frontend and backend with your API keys and MongoDB URI.
+   - In both the frontend and backend, copy `.env.example` to `.env` and fill in your own values.
 
 3. **Install Dependencies**:
    ```bash
@@ -100,7 +100,7 @@ Some features also have `lib/` (plain functions) or `data/` (constants).
 
 To add a page, put its requests in `services/` and its data in `state/`, write a `useMyPage` hook, then a page that uses it. Never call the API or listen to live events from a component.
 
-Import with the `@/` alias, for example `@/shared/services/api`. Hooks to reuse: `useLoad` (load data when a page opens), `useAction` (run a request and report the result), `useSocketEvent` (live events) and `useTableFilters`.
+Import with the `@/` alias, for example `@/shared/services/api`. Hooks to reuse: `useLoad` (load data when a page opens), `useAction` (run a request and report the result), `useLiveEvent` (live events) and `useTableFilters`.
 
 Environment variables: `VITE_BACKEND_URL`, `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET`.
 

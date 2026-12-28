@@ -4,7 +4,7 @@ import { addOrder, setOrders } from "@/features/admin/state/adminSlice";
 import filterOrders from "@/features/bookings/lib/filterOrders";
 import { getOrders } from "@/features/admin/services/adminService";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 import useTableFilters from "@/shared/hooks/useTableFilters";
 
 export default function useAdminBookings() {
@@ -17,7 +17,7 @@ export default function useAdminBookings() {
         dispatch(setOrders(await getOrders()));
     });
 
-    useSocketEvent("order_is_created", ({ order }) => dispatch(addOrder(order)));
+    useLiveEvent("order_is_created", ({ order }) => dispatch(addOrder(order)));
 
     return {
         isLoading,

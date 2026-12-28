@@ -9,7 +9,7 @@ import {
 import { getHotels, setHotelApproval } from "@/features/admin/services/adminService";
 import useAction from "@/shared/hooks/useAction";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 /** The hotels behind all three admin hotel pages, kept up to date. */
 export default function useAdminHotelList() {
@@ -21,12 +21,12 @@ export default function useAdminHotelList() {
         dispatch(setHotels(await getHotels()));
     });
 
-    useSocketEvent("hotel_is_created", ({ hotel }) => dispatch(saveHotel(hotel)));
-    useSocketEvent("hotel_is_edited", (hotel) => dispatch(saveHotel(hotel)));
-    useSocketEvent("hotel_is_approved", ({ hotel }) => dispatch(saveHotel(hotel)));
-    useSocketEvent("hotel_delete_req_sent", ({ hotel }) => dispatch(saveHotel(hotel)));
-    useSocketEvent("delete_request_undone", ({ hotel }) => dispatch(saveHotel(hotel)));
-    useSocketEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
+    useLiveEvent("hotel_is_created", ({ hotel }) => dispatch(saveHotel(hotel)));
+    useLiveEvent("hotel_is_edited", (hotel) => dispatch(saveHotel(hotel)));
+    useLiveEvent("hotel_is_approved", ({ hotel }) => dispatch(saveHotel(hotel)));
+    useLiveEvent("hotel_delete_req_sent", ({ hotel }) => dispatch(saveHotel(hotel)));
+    useLiveEvent("delete_request_undone", ({ hotel }) => dispatch(saveHotel(hotel)));
+    useLiveEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
 
     const approveHotel = async (id, approvalStatus) => {
         const saved = await run(() => setHotelApproval(id, approvalStatus));

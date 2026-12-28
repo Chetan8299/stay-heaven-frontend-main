@@ -14,7 +14,7 @@ import {
 import { matchesSearch } from "@/shared/lib/tableFilters";
 import useAction from "@/shared/hooks/useAction";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 import useTableFilters from "@/shared/hooks/useTableFilters";
 
 // For each yes/no column: [request, success message] to turn it on and off.
@@ -48,7 +48,7 @@ export default function useAdminUsers() {
         dispatch(setUsers(await getUsers()));
     });
 
-    useSocketEvent("user_is_created", ({ user }) => dispatch(addUser(user)));
+    useLiveEvent("user_is_created", ({ user }) => dispatch(addUser(user)));
 
     const setFlag = async (id, flag, value) => {
         const [request, message] = FLAG_ACTIONS[flag][value ? "on" : "off"];

@@ -3,7 +3,7 @@ import { setUsers, updateUser } from "@/features/admin/state/adminSlice";
 import * as adminService from "@/features/admin/services/adminService";
 import useAction from "@/shared/hooks/useAction";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useSellerRequests() {
     const users = useSelector((state) => state.admin.users);
@@ -16,8 +16,8 @@ export default function useSellerRequests() {
     const { isLoading } = useLoad(loadUsers);
 
     // The event leaves out the ID documents, so load them from the admin API.
-    useSocketEvent("seller_request_made", () => run(loadUsers));
-    useSocketEvent("rejected_seller", ({ seller }) =>
+    useLiveEvent("seller_request_made", () => run(loadUsers));
+    useLiveEvent("rejected_seller", ({ seller }) =>
         dispatch(updateUser({ id: seller._id, changes: { sellerRequestMade: false } })),
     );
 

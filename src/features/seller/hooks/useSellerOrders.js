@@ -6,7 +6,7 @@ import {
 } from "@/features/seller/state/sellerSlice";
 import { getOrders } from "@/features/seller/services/sellerService";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 /** The orders for this seller's hotels, kept up to date. */
 export default function useSellerOrders() {
@@ -19,10 +19,10 @@ export default function useSellerOrders() {
     });
 
     // Admins receive every order, so keep only this seller's.
-    useSocketEvent("order_is_created", ({ order }) => {
+    useLiveEvent("order_is_created", ({ order }) => {
         if (order.hotel.owner === user._id) dispatch(addOrder(order));
     });
-    useSocketEvent("order_is_accepted_or_rejected", ({ _id, approvalStatus }) =>
+    useLiveEvent("order_is_accepted_or_rejected", ({ _id, approvalStatus }) =>
         dispatch(setOrderStatus({ id: _id, approvalStatus })),
     );
 

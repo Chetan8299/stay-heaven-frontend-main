@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import { setUser, toggleLogin, updateUser } from "@/features/auth/state/userSlice";
 import { logout } from "@/features/auth/services/authService";
 import useAction from "./useAction";
-import useSocketEvent from "./useSocketEvent";
+import useLiveEvent from "./useLiveEvent";
 
 export default function useNavbar() {
     const { isLoggedIn, userData: user } = useSelector((state) => state.user);
@@ -21,8 +21,8 @@ export default function useNavbar() {
         const { isCreator, sellerRequestMade } = seller;
         dispatch(updateUser({ isCreator, sellerRequestMade }));
     };
-    useSocketEvent("seller_made", updateSeller);
-    useSocketEvent("remove_creator", updateSeller);
+    useLiveEvent("seller_made", updateSeller);
+    useLiveEvent("remove_creator", updateSeller);
 
     useEffect(() => {
         const handleScroll = () => setHasScrolled(window.scrollX <= 0);

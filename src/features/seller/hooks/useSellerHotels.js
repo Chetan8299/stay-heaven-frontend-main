@@ -13,7 +13,7 @@ import {
 } from "@/features/hotels/services/hotelService";
 import useAction from "@/shared/hooks/useAction";
 import useLoad from "@/shared/hooks/useLoad";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 import useTableFilters from "@/shared/hooks/useTableFilters";
 
 const addRevenue = (hotels, orders) =>
@@ -37,15 +37,15 @@ export default function useSellerHotels() {
         dispatch(setHotels(addRevenue(user.myCreatedPlaces, user.receivedOrders)));
     });
 
-    useSocketEvent("hotel_is_approved", ({ hotel }) => dispatch(updateHotel(hotel)));
-    useSocketEvent("hotel_delete_req_sent", ({ hotel }) =>
+    useLiveEvent("hotel_is_approved", ({ hotel }) => dispatch(updateHotel(hotel)));
+    useLiveEvent("hotel_delete_req_sent", ({ hotel }) =>
         dispatch(updateHotel(hotel)),
     );
-    useSocketEvent("delete_request_undone", ({ hotel }) =>
+    useLiveEvent("delete_request_undone", ({ hotel }) =>
         dispatch(updateHotel(hotel)),
     );
-    useSocketEvent("hotel_is_edited", (hotel) => dispatch(updateHotel(hotel)));
-    useSocketEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
+    useLiveEvent("hotel_is_edited", (hotel) => dispatch(updateHotel(hotel)));
+    useLiveEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
 
     const requestDelete = async (e) => {
         e.preventDefault();

@@ -5,7 +5,7 @@ import openCheckout from "@/features/bookings/lib/openCheckout";
 import toCheckout from "@/features/chatbot/lib/toCheckout";
 import { addMessage, setOpen, setSending } from "@/features/chatbot/state/chatSlice";
 import useAction from "@/shared/hooks/useAction";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useChat() {
     const { isLoggedIn, userData: user } = useSelector((state) => state.user);
@@ -18,7 +18,7 @@ export default function useChat() {
 
     // The server sends this only to the user who confirmed the booking. The
     // tab where they are chatting opens the payment, not every open tab.
-    useSocketEvent("call_from_chatbot", async (booking) => {
+    useLiveEvent("call_from_chatbot", async (booking) => {
         if (!isOpen) return;
         const opened = await run(() => openCheckout({ user, ...toCheckout(booking) }));
         if (!opened) {

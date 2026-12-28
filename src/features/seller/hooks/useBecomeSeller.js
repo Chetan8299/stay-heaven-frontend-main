@@ -6,7 +6,7 @@ import { requestSellerAccess } from "@/features/seller/services/sellerService";
 import checkPdf from "@/shared/lib/checkPdf";
 import uploadFile from "@/shared/services/uploadFile";
 import useAction from "@/shared/hooks/useAction";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useBecomeSeller() {
     const user = useSelector((state) => state.user.userData);
@@ -21,9 +21,9 @@ export default function useBecomeSeller() {
         if (seller._id !== user._id) return;
         dispatch(updateUser({ sellerRequestMade: seller.sellerRequestMade }));
     };
-    useSocketEvent("rejected_seller", updateRequest);
-    useSocketEvent("seller_request_made", updateRequest);
-    useSocketEvent("seller_made", ({ seller }) => {
+    useLiveEvent("rejected_seller", updateRequest);
+    useLiveEvent("seller_request_made", updateRequest);
+    useLiveEvent("seller_made", ({ seller }) => {
         if (seller._id === user._id) navigate("/");
     });
 

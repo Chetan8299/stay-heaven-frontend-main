@@ -13,8 +13,8 @@ export const sendOtp = (email) => post("/user/send-otp", { email });
 
 export const verifyOtp = (email, otp) => post("/user/verify-otp", { email, otp });
 
-export const requestPasswordReset = (username) =>
-    post("/user/forgot-password", { username });
+export const requestPasswordReset = (identity) =>
+    post("/user/forgot-password", { identity });
 
 export const resetPassword = (id, token, password) =>
     post(`/user/reset-password/${id}/${token}`, { password });

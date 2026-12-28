@@ -10,7 +10,7 @@ import { startSearch } from "@/features/hotels/state/searchSlice";
 import { getHotels } from "@/features/hotels/services/hotelService";
 import useLoad from "@/shared/hooks/useLoad";
 import usePagination from "@/shared/hooks/usePagination";
-import useSocketEvent from "@/shared/hooks/useSocketEvent";
+import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useHome() {
     const hotels = useSelector((state) => state.hotels.hotels);
@@ -27,8 +27,8 @@ export default function useHome() {
         dispatch(setHotels(await getHotels()));
     });
 
-    useSocketEvent("hotel_is_approved", ({ hotel }) => dispatch(applyApproval(hotel)));
-    useSocketEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
+    useLiveEvent("hotel_is_approved", ({ hotel }) => dispatch(applyApproval(hotel)));
+    useLiveEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
 
     return {
         isLoading,
