@@ -13,7 +13,7 @@ export default function useForgotPassword() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!username) {
-            toast.error("Please enter username");
+            toast.error("Please enter your email or username");
             return;
         }
         setIsLoading(true);
@@ -30,6 +30,5 @@ export default function useForgotPassword() {
         setUsername,
         isLoading,
         handleSubmit,
-        goToLogin: () => navigate("/login"),
     };
 }

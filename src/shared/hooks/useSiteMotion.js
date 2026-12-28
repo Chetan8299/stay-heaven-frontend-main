@@ -18,8 +18,9 @@ export default function useSiteMotion({ animate, contentKey } = {}) {
     animateRef.current = animate;
 
     useLayoutEffect(() => {
-        if (!motionAllowed()) return;
         const root = rootRef.current;
+        // A page that shows LoginNeeded instead has no root of its own.
+        if (!root || !motionAllowed()) return;
         root.classList.add("sh-motion"); // makes the home page's hero tall enough
         const { lenis, stop } = startSmoothScroll();
         lenisRef.current = lenis;

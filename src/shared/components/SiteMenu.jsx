@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import useOverlayKeys from "@/shared/hooks/useOverlayKeys";
+import LoginLink from "@/shared/components/LoginLink";
 import SectionLink from "@/shared/components/SectionLink";
 import { sections } from "@/shared/data/sections";
 
@@ -37,7 +38,7 @@ const SiteMenu = ({
                 {isLoggedIn ? (
                     <>
                         <Link to="/profile">Profile</Link>
-                        <Link to="/previousBookings">Previous bookings</Link>
+                        <Link to="/previousBookings">Your bookings</Link>
                         {isAdmin && <Link to="/admin/dashboard">Admin dashboard</Link>}
                         {isSeller && (
                             <Link to="/seller/dashboard">Seller dashboard</Link>
@@ -51,7 +52,7 @@ const SiteMenu = ({
                     </>
                 ) : (
                     <>
-                        <Link to="/login">Log in</Link>
+                        <LoginLink>Log in</LoginLink>
                         <Link to="/signup">Sign up</Link>
                     </>
                 )}

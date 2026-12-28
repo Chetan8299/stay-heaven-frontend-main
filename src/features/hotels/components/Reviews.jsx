@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import ReviewCard from "@/features/hotels/components/ReviewCard";
 import ReviewForm from "@/features/hotels/components/ReviewForm";
+import LoginLink from "@/shared/components/LoginLink";
 import PopHeading from "@/shared/components/PopHeading";
 
 const Reviews = ({
@@ -28,9 +28,7 @@ const Reviews = ({
                     <div className="sh-review-form">
                         <h3>Stayed here?</h3>
                         <p>Log in to tell the next guest about it.</p>
-                        <Link to="/login" className="sh-btn">
-                            Log in
-                        </Link>
+                        <LoginLink className="sh-btn">Log in</LoginLink>
                     </div>
                 )}
                 <div className="sh-review-list">

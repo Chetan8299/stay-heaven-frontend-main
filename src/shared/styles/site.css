@@ -43,6 +43,15 @@ html.lenis { height: auto; }
 .sh-field textarea { resize: vertical; }
 .sh-field ::placeholder { color: #8a5a6e; opacity: 1; }
 
+.sh-btn:disabled { opacity: .6; pointer-events: none; }
+.sh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.sh a.sh-text-btn { display: inline-flex; align-items: center; }
+/* A face in an arched window */
+.sh-portrait { flex: none; display: grid; place-items: center; overflow: hidden; background: var(--pink); border: 6px solid var(--white); border-bottom-width: 11px; border-radius: 200px 200px 0 0; }
+.sh-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.sh-otp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; margin-top: 6px; }
+.sh-verified { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 800; }
+
 /* Header and menu */
 .sh-top { position: fixed; z-index: 30; inset: 16px 0 auto; padding: 0 max(2.6vw, 16px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; pointer-events: none; }
 .sh-top > * { pointer-events: auto; }
@@ -83,6 +92,11 @@ html.lenis { height: auto; }
 
 /* The top of a page that isn't the home page */
 .sh-page-top { padding: clamp(100px, 11vw, 150px) var(--pad) clamp(64px, 7vw, 100px); }
+
+.sh-message { min-height: 78vh; min-height: 78svh; display: grid; align-items: center; }
+.sh-message .sh-in { width: 100%; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
+.sh-message .sh-lead { margin-top: 18px; max-width: 36ch; }
+.sh-message svg { width: 100%; }
 
 /* Switches, chips and the room they furnish */
 .sh-room-art .sh-fx { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); opacity: 0; transition: transform .5s cubic-bezier(.4, 1.7, .5, 1), opacity .2s; }
@@ -127,7 +141,13 @@ html.lenis { height: auto; }
 @media (max-width: 1000px) {
   .sh-footer-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 760px) {
+  .sh-message .sh-in { grid-template-columns: minmax(0, 1fr); }
+  .sh-message svg { width: 200px; }
+}
 @media (max-width: 560px) {
+  .sh-otp { grid-template-columns: minmax(0, 1fr) auto; }
+  .sh-otp > :first-child { grid-column: 1 / -1; }
   .sh-logo span { display: none; }
   .sh-logo { padding: 5px 9px; }
   .sh-search { grid-template-columns: minmax(0, 1fr); }

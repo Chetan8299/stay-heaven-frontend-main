@@ -55,7 +55,7 @@ export function animatePage(root) {
     slideIn("[data-slide]", { x: 260 });
     slideIn("[data-swing]", { rotation: 4, y: 80 });
     slideIn("[data-rise]", { yPercent: 26 }, "bottom bottom");
-    animateWordmark();
+    if (root.querySelector("[data-wordmark]")) animateWordmark();
 }
 
 /** Smooth scrolling. Returns the scroller and a function that stops it. */

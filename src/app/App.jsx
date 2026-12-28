@@ -11,7 +11,7 @@ const App = () => {
     const hasOwnLayout = area === "admin" || area === "seller";
 
     // Pages in the new look bring their own header and footer.
-    if (!area || area === "search" || area === "hotel") {
+    if (!hasOwnLayout && area !== "sellerForm") {
         return (
             <main>
                 <Outlet />

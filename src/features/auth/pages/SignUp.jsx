@@ -1,68 +1,25 @@
-import useSignUp from "@/features/auth/hooks/useSignUp";
-import AvatarPicker from "@/features/auth/components/AvatarPicker";
-import {
-    CardHeader,
-    PageWrapper,
-    SignUpCard,
-    Title,
-} from "@/features/auth/components/SignUp.styles";
+import { Link, useLocation } from "react-router-dom";
+import AuthPage from "@/features/auth/components/AuthPage";
 import SignUpForm from "@/features/auth/components/SignUpForm";
-import Preloader from "@/shared/components/Preloader";
+import useSignUp from "@/features/auth/hooks/useSignUp";
 
 const SignUp = () => {
-    const {
-        chooseAvatar,
-        showAvatar,
-        avatarRef,
-        formData,
-        isBusy,
-        sendOtp,
-        otpEntered,
-        emailVerified,
-        verifyOtp,
-        showPassword,
-        isLoading,
-        goToLogin,
-        handleAvatarChange,
-        handleSignUp,
-        handleInputChange,
-        setOtpEntered,
-        togglePasswordVisibility,
-    } = useSignUp();
-
-    if (isLoading) return <Preloader />;
+    const signUp = useSignUp();
+    const { state } = useLocation();
 
     return (
-        <PageWrapper>
-            <SignUpCard>
-                <CardHeader>
-                    <Title>Create Account</Title>
-                </CardHeader>
-
-                <AvatarPicker
-                    chooseAvatar={chooseAvatar}
-                    showAvatar={showAvatar}
-                    avatarRef={avatarRef}
-                    handleAvatarChange={handleAvatarChange}
-                />
-
-                <SignUpForm
-                    formData={formData}
-                    isBusy={isBusy}
-                    sendOtp={sendOtp}
-                    otpEntered={otpEntered}
-                    emailVerified={emailVerified}
-                    verifyOtp={verifyOtp}
-                    showPassword={showPassword}
-                    isLoading={isLoading}
-                    goToLogin={goToLogin}
-                    handleSignUp={handleSignUp}
-                    handleInputChange={handleInputChange}
-                    setOtpEntered={setOtpEntered}
-                    togglePasswordVisibility={togglePasswordVisibility}
-                />
-            </SignUpCard>
-        </PageWrapper>
+        <AuthPage
+            title="Check in"
+            text="One account to book rooms and chat with the concierge."
+            facade={1}
+        >
+            <SignUpForm {...signUp} />
+            <div className="sh-auth-links">
+                <Link to="/login" state={state} className="sh-text-btn">
+                    Already have an account? Log in
+                </Link>
+            </div>
+        </AuthPage>
     );
 };
 

@@ -1,51 +1,24 @@
-import useLogin from "@/features/auth/hooks/useLogin";
-import {
-    CardHeader,
-    LoginCard,
-    PageWrapper,
-    Subtitle,
-    Title,
-} from "@/features/auth/components/Login.styles";
+import { Link, useLocation } from "react-router-dom";
+import AuthPage from "@/features/auth/components/AuthPage";
 import LoginForm from "@/features/auth/components/LoginForm";
-import Preloader from "@/shared/components/Preloader";
+import useLogin from "@/features/auth/hooks/useLogin";
 
 const Login = () => {
-    const {
-        emailOrUsername,
-        showPassword,
-        password,
-        isLoading,
-        goToForgotPassword,
-        goToSignUp,
-        handleLogin,
-        setEmailOrUsername,
-        setPassword,
-        togglePasswordVisibility,
-    } = useLogin();
-
-    if (isLoading) return <Preloader />;
+    const login = useLogin();
+    const { state } = useLocation();
 
     return (
-        <PageWrapper>
-            <LoginCard>
-                <CardHeader>
-                    <Title>Welcome Back</Title>
-                    <Subtitle>Sign in to your account</Subtitle>
-                </CardHeader>
-                <LoginForm
-                    emailOrUsername={emailOrUsername}
-                    showPassword={showPassword}
-                    password={password}
-                    isLoading={isLoading}
-                    goToForgotPassword={goToForgotPassword}
-                    goToSignUp={goToSignUp}
-                    handleLogin={handleLogin}
-                    setEmailOrUsername={setEmailOrUsername}
-                    setPassword={setPassword}
-                    togglePasswordVisibility={togglePasswordVisibility}
-                />
-            </LoginCard>
-        </PageWrapper>
+        <AuthPage title="Welcome back" text="Your room key is right here." facade={0}>
+            <LoginForm {...login} />
+            <div className="sh-auth-links">
+                <Link to="/signup" state={state} className="sh-text-btn">
+                    Create an account
+                </Link>
+                <Link to="/forgotPassword" className="sh-text-btn">
+                    Forgot your password?
+                </Link>
+            </div>
+        </AuthPage>
     );
 };
 

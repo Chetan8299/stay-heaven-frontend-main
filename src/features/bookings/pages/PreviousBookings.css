@@ -1,0 +1,24 @@
+.sh-bookings { background: var(--pink); min-height: 90vh; }
+.sh-tickets { display: grid; gap: 22px; margin-top: clamp(28px, 4vw, 56px); }
+/* The two bites where the stub tears off show the band behind the ticket. */
+.sh-ticket { --stub: 250px; display: grid; grid-template-columns: 210px minmax(0, 1fr) var(--stub); background: radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 16px, var(--white) 17px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 16px, var(--white) 17px) bottom / 100% 51% no-repeat; border-radius: 32px; }
+.sh-ticket > .sh-photo { height: 100%; min-height: 220px; aspect-ratio: auto; border: 12px solid var(--white); border-radius: 110px 110px 32px 32px; }
+.sh-ticket-main { display: grid; gap: 8px; align-content: center; justify-items: start; padding: 24px clamp(14px, 2vw, 32px); overflow-wrap: anywhere; min-width: 0; }
+.sh-ticket h2 { font-size: clamp(27px, 3vw, 44px); }
+.sh-ticket-stub { display: grid; gap: 18px; align-content: center; padding: 24px; margin-block: 22px; border-left: 4px dashed var(--ink); }
+.sh-ticket-stub .sh-price { font-size: 32px; }
+.sh-ticket-stub small { margin-top: 6px; }
+.sh-status { padding: 5px 14px; border-radius: 12px; background: var(--mango); font-weight: 700; }
+.sh-status.is-confirmed { background: #0c7a5c; color: #fff; }
+.sh-status.is-cancelled { background: var(--ink); color: var(--white); }
+
+@media (max-width: 900px) {
+  .sh-ticket { grid-template-columns: minmax(0, 1fr); background: var(--white); }
+  .sh-ticket > .sh-photo { height: 240px; }
+  .sh-ticket-stub { margin: 0 22px; padding: 20px 0 24px; border-left: 0; border-top: 4px dashed var(--ink); }
+}
+@media (min-width: 640px) and (max-width: 900px) {
+  .sh-ticket { grid-template-columns: 210px minmax(0, 1fr); }
+  .sh-ticket > .sh-photo { height: 100%; }
+  .sh-ticket-stub { grid-column: 1 / -1; grid-template-columns: 1fr auto; }
+}

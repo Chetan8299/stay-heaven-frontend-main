@@ -1,0 +1,20 @@
+.sh-auth { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--mango); }
+.sh-auth > svg { position: sticky; top: 0; width: 100%; height: 100vh; }
+.sh-auth-side { display: flex; flex-direction: column; align-items: start; padding: 16px var(--pad) 40px; }
+.sh-auth-form { width: min(480px, 100%); margin: auto; padding-top: 36px; }
+.sh-auth h1 { font-size: clamp(44px, 5.2vw, 84px); }
+.sh-auth .sh-lead { margin-top: 12px; }
+.sh-auth form { display: grid; gap: 16px; margin-top: 26px; }
+.sh-auth form > .sh-btn { min-height: 58px; font-size: 20px; }
+.sh-auth-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 14px; }
+.sh-password { position: relative; }
+.sh-password input { padding-right: 58px; }
+.sh-password button { position: absolute; inset: 0 4px 0 auto; width: 48px; display: grid; place-items: center; }
+.sh-avatar-pick { display: flex; align-items: center; gap: 16px; width: fit-content; cursor: pointer; font-weight: 700; }
+.sh-avatar-pick:focus-within .sh-portrait { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sh-avatar-pick .sh-portrait { width: 84px; height: 100px; }
+
+@media (max-width: 900px) {
+  .sh-auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .sh-auth > svg { position: static; height: 320px; align-self: end; }
+}

@@ -1,6 +1,14 @@
 /** 28/12/2026 */
 export const formatDate = (date) => new Date(date).toLocaleDateString("en-GB");
 
+/** 28 Dec 2026 */
+export const formatDay = (date) =>
+    new Date(date).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+    });
+
 /** 28-12-2026 */
 export const formatDashedDate = (date) => formatDate(date).replaceAll("/", "-");
 

@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import {
     addBooking,
     replaceBooking,
@@ -9,11 +8,9 @@ import {
 import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function usePreviousBookings() {
-    const user = useSelector((state) => state.user.userData);
+    const { isLoggedIn, userData: user } = useSelector((state) => state.user);
     const bookings = useSelector((state) => state.bookings.bookings);
-    const [selectedBooking, setSelectedBooking] = useState(null);
     const dispatch = useDispatch();
-    const navigate = useNavigate();
 
     useEffect(() => {
         dispatch(setBookings(user.previousBookings ?? []));
@@ -29,10 +26,7 @@ export default function usePreviousBookings() {
     );
 
     return {
+        isLoggedIn,
         bookings: [...bookings].reverse(), // newest first
-        selectedBooking,
-        openBooking: setSelectedBooking,
-        closeBooking: () => setSelectedBooking(null),
-        openHotel: (id) => navigate(`/hotel/${id}`),
     };
 }

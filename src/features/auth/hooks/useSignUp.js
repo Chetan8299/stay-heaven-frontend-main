@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { register } from "@/features/auth/services/authService";
 import uploadFile from "@/shared/services/uploadFile";
 import useAction from "@/shared/hooks/useAction";
@@ -33,12 +33,11 @@ export default function useSignUp() {
         phone: "",
     });
     const [avatar, setAvatar] = useState(null);
-    const [showAvatar, setShowAvatar] = useState(null);
-    const [showPassword, setShowPassword] = useState(false);
-    const [otpEntered, setOtpEntered] = useState("");
+    const [avatarPreview, setAvatarPreview] = useState(null);
+    const [otp, setOtp] = useState("");
     const [isLoading, setIsLoading] = useState(false);
-    const avatarRef = useRef(null);
     const { sendOtp, verifyOtp, isVerified, isBusy } = useEmailOtp();
+    const { state } = useLocation();
     const navigate = useNavigate();
     const run = useAction();
     const emailVerified = isVerified(formData.email);
@@ -47,7 +46,7 @@ export default function useSignUp() {
         const file = e.target.files[0];
         if (!file) return;
         setAvatar(file);
-        setShowAvatar(URL.createObjectURL(file));
+        setAvatarPreview(URL.createObjectURL(file));
     };
 
     const handleSignUp = async (e) => {
@@ -71,27 +70,24 @@ export default function useSignUp() {
             });
         }, "Account created successfully!");
         setIsLoading(false);
-        if (created) navigate("/login");
+        if (created) navigate("/login", { state });
     };
 
     return {
         formData,
         handleInputChange: (e) =>
             setFormData({ ...formData, [e.target.name]: e.target.value }),
-        avatarRef,
-        showAvatar,
-        chooseAvatar: () => avatarRef.current.click(),
+        avatarPreview,
         handleAvatarChange,
-        showPassword,
-        togglePasswordVisibility: () => setShowPassword((show) => !show),
-        otpEntered,
-        setOtpEntered,
-        emailVerified,
-        isBusy,
-        sendOtp: () => sendOtp(formData.email),
-        verifyOtp: () => verifyOtp(formData.email, otpEntered),
+        otpProps: {
+            isBusy,
+            isVerified: emailVerified,
+            otp,
+            setOtp,
+            sendOtp: () => sendOtp(formData.email),
+            verifyOtp: () => verifyOtp(formData.email, otp),
+        },
         isLoading,
         handleSignUp,
-        goToLogin: () => navigate("/login"),
     };
 }

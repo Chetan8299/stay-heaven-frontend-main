@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import LoginLink from "@/shared/components/LoginLink";
 import { formatAmount } from "@/shared/lib/format";
 
 const PriceCard = ({ hotel, isLoggedIn, handleBookClick }) => {
@@ -21,9 +21,7 @@ const PriceCard = ({ hotel, isLoggedIn, handleBookClick }) => {
                 </button>
             )}
             {isOpen && !isLoggedIn && (
-                <Link to="/login" className="sh-btn">
-                    Log in to reserve
-                </Link>
+                <LoginLink className="sh-btn">Log in to reserve</LoginLink>
             )}
         </aside>
     );

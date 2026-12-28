@@ -21,7 +21,7 @@ const pickDetails = ({ username, email, fullName, phoneNumber, avatar }) => ({
 });
 
 export default function useProfile() {
-    const user = useSelector((state) => state.user.userData);
+    const { isLoggedIn, userData: user } = useSelector((state) => state.user);
     const { editMode, draft } = useSelector((state) => state.profile);
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -74,6 +74,8 @@ export default function useProfile() {
     };
 
     return {
+        isLoggedIn,
+        firstName: (user.fullName ?? "").trim().split(/\s+/)[0],
         details,
         changeDetails: (changes) => dispatch(changeDraft(changes)),
         selectedImage: preview ?? details.avatar,
@@ -89,11 +91,13 @@ export default function useProfile() {
         loading,
         handleUpdateProfile,
         needsOtp: editMode && emailChanged,
-        emailVerified,
-        isBusy,
-        otp,
-        setOtp,
-        sendOtp: () => sendOtp(details.email),
-        verifyOtp: () => verifyOtp(details.email, otp),
+        otpProps: {
+            isBusy,
+            isVerified: emailVerified,
+            otp,
+            setOtp,
+            sendOtp: () => sendOtp(details.email),
+            verifyOtp: () => verifyOtp(details.email, otp),
+        },
     };
 }

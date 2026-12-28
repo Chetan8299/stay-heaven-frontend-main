@@ -1,32 +1,14 @@
-import useResetPassword from "@/features/auth/hooks/useResetPassword";
-import { Card, Wrapper } from "@/features/auth/components/ResetPassword.styles";
+import AuthPage from "@/features/auth/components/AuthPage";
 import ResetPasswordForm from "@/features/auth/components/ResetPasswordForm";
-import Navbar from "@/shared/components/Navbar";
+import useResetPassword from "@/features/auth/hooks/useResetPassword";
 
 const ResetPassword = () => {
-    const {
-        newPassword,
-        confirmPassword,
-        handleSubmit,
-        setNewPassword,
-        setConfirmPassword,
-    } = useResetPassword();
+    const resetPassword = useResetPassword();
 
     return (
-        <>
-            <Navbar />
-            <Wrapper>
-                <Card>
-                    <ResetPasswordForm
-                        newPassword={newPassword}
-                        confirmPassword={confirmPassword}
-                        handleSubmit={handleSubmit}
-                        setNewPassword={setNewPassword}
-                        setConfirmPassword={setConfirmPassword}
-                    />
-                </Card>
-            </Wrapper>
-        </>
+        <AuthPage title="Cut a new key" text="Choose your new password." facade={3}>
+            <ResetPasswordForm {...resetPassword} />
+        </AuthPage>
     );
 };
 

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import useNavbar from "@/shared/hooks/useNavbar";
 import BrandMark from "@/shared/components/BrandMark";
+import LoginLink from "@/shared/components/LoginLink";
 import SiteMenu from "@/shared/components/SiteMenu";
 
 const SiteHeader = ({ scrollTo, holdScroll }) => {
@@ -39,9 +40,7 @@ const SiteHeader = ({ scrollTo, holdScroll }) => {
                         <img src={nav.profileImage} alt="" />
                     </Link>
                 ) : (
-                    <Link to="/login" className="sh-btn sh-btn-pink">
-                        Log in
-                    </Link>
+                    <LoginLink className="sh-btn sh-btn-pink">Log in</LoginLink>
                 )}
             </header>
             <SiteMenu
