@@ -13,6 +13,7 @@ module.exports = {
   plugins: ['react-refresh'],
   rules: {
     'react/jsx-no-target-blank': 'off',
+    'react/prop-types': 'off', // This project does not declare prop types.
     'react-refresh/only-export-components': [
       'warn',
       { allowConstantExport: true },

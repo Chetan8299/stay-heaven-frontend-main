@@ -1,0 +1,54 @@
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import * as chatService from "@/features/chatbot/services/chatService";
+import openCheckout from "@/features/bookings/lib/openCheckout";
+import toCheckout from "@/features/chatbot/lib/toCheckout";
+import { addMessage, setOpen, setSending } from "@/features/chatbot/state/chatSlice";
+import useAction from "@/shared/hooks/useAction";
+import useSocketEvent from "@/shared/hooks/useSocketEvent";
+
+export default function useChat() {
+    const { isLoggedIn, userData: user } = useSelector((state) => state.user);
+    const { isOpen, isSending, messages } = useSelector((state) => state.chat);
+    const [text, setText] = useState("");
+    const dispatch = useDispatch();
+    const run = useAction();
+
+    const say = (from, message) => dispatch(addMessage({ from, text: message }));
+
+    // The server sends this only to the user who confirmed the booking. The
+    // tab where they are chatting opens the payment, not every open tab.
+    useSocketEvent("call_from_chatbot", async (booking) => {
+        if (!isOpen) return;
+        const opened = await run(() => openCheckout({ user, ...toCheckout(booking) }));
+        if (!opened) {
+            say("bot", "I couldn't open the payment window. Please try booking again.");
+        }
+    });
+
+    const sendMessage = async (e) => {
+        e.preventDefault();
+        const message = text.trim();
+        if (!message || isSending) return;
+        say("user", message);
+        setText("");
+        dispatch(setSending(true));
+        const replied = await run(async () =>
+            say("bot", await chatService.sendMessage(message)),
+        );
+        if (!replied) say("bot", "Sorry, I couldn't reply just now. Please try again.");
+        dispatch(setSending(false));
+    };
+
+    return {
+        isLoggedIn,
+        isOpen,
+        isSending,
+        messages,
+        text,
+        setText,
+        sendMessage,
+        openChat: () => dispatch(setOpen(true)),
+        closeChat: () => dispatch(setOpen(false)),
+    };
+}

@@ -70,6 +70,40 @@ Built by **Harsh Shukla**, **Meet**, and **Chetan**, this project encapsulates t
    - Frontend: `npm run dev` in the frontend directory.
    - Backend: `npm run dev` in the backend directory.
 
+## 📁 Folder Structure
+
+```
+src/
+├── app/            App shell, routes and Redux store
+├── features/       One folder per area of the site
+│   ├── admin/
+│   ├── auth/
+│   ├── bookings/
+│   ├── chatbot/    No pages: it is a widget shown on every page
+│   ├── hotels/
+│   ├── profile/
+│   └── seller/
+└── shared/         Components, hooks, helpers and assets used by several features
+```
+
+Each feature separates its UI from its logic:
+
+| Folder        | Holds                                                             |
+| ------------- | ----------------------------------------------------------------- |
+| `services/`   | Every API call, one function per request                          |
+| `state/`      | Redux slices with the feature's data                              |
+| `hooks/`      | All logic: calls services, live events, forms and validation      |
+| `components/` | UI that gets its data and handlers as props                       |
+| `pages/`      | One file per route: calls its hook and arranges the components    |
+
+Some features also have `lib/` (plain functions) or `data/` (constants).
+
+To add a page, put its requests in `services/` and its data in `state/`, write a `useMyPage` hook, then a page that uses it. Never call the API or listen to live events from a component.
+
+Import with the `@/` alias, for example `@/shared/services/api`. Hooks to reuse: `useLoad` (load data when a page opens), `useAction` (run a request and report the result), `useSocketEvent` (live events) and `useTableFilters`.
+
+Environment variables: `VITE_BACKEND_URL`, `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET`.
+
 ## 💡 Inspiration
 This project was conceived by **Harsh**, **Meet**, and **Chetan** in June 2024. It started as a challenge to build a full-stack application and evolved into a passion project. We wanted to create something beyond a simple booking platform — something that would serve as a marketplace for users and property owners alike.
 
