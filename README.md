@@ -1,7 +1,8 @@
 # Stay Heaven 🌟
 
-![Stay Heaven](https://github.com/Cyb3rGhoul/Stay-Heaven/blob/main/src/assets/stayheaven.png?raw=true) 
-### Website link: [stayheaven.vercel.app](https://stayheaven.vercel.app)
+![The Stay Heaven home page](docs/home.jpg)
+
+### Website link: [stay-heaven-three.vercel.app](https://stay-heaven-three.vercel.app/)
 
 Stay Heaven is your one-stop platform for finding and listing the perfect stays! With a sleek, user-friendly interface and robust features, this MERN-stack application combines the best of hotel booking platforms, offering a seamless experience for both travelers and property owners.
 
@@ -12,63 +13,77 @@ Built by **Harsh Shukla**, **Meet**, and **Chetan**, this project encapsulates t
 
 ## 🚀 Key Features
 
-- **User Interface**: A modern, responsive landing page showcasing top hotels.
-- **Advanced Search**: Real-time filters and sorting to match guests' needs precisely.
-- **Hotel Pages**: Each hotel listing is enriched with booking details, user reviews, and a comment section.
-- **Secure Payments**: Powered by **Razorpay** for safe and seamless transactions.
-  
-### Admin Dashboard
-- Manage users and content, oversee bookings, and monitor site activity with a visually intuitive interface.
-- Real-time booking management, user monitoring, and data visualization for quick insights.
-  
+- **Search**: Find hotels by place, price, rating and facilities.
+- **Hotel pages**: Photos, facilities, directions, guest reviews and booking in one place.
+- **Secure payments**: Bookings are paid through **Razorpay**.
+- **Chat assistant**: Finds hotels, lists the cities we cover, prepares bookings, shows past bookings and files complaints. It always asks for a "yes" before payment.
+- **Accounts**: Sign-up with an emailed code, password reset and a profile page.
+
 ### Seller Dashboard
-- Property owners can create and list properties in real-time.
-- Instant updates to the admin dashboard upon new listings, allowing for immediate review and approval.
-- Ability to manage property bookings, view profit analytics, and monitor booking status (successful, pending) with real-time data.
+- Apply to become a seller, then add and edit hotels, or ask to have one removed.
+- Confirm or reject new bookings as they come in.
+- See bookings, confirmed sales and what each hotel has earned.
+
+### Admin Dashboard
+- Approve or reject new hotels, new sellers and requests to delete a hotel.
+- Manage users, hotels and bookings.
+- See totals, our fee and bookings by status.
+
+### Live Updates
+- New bookings, approvals and status changes appear without refreshing, through **Server-Sent Events (SSE)**.
 
 ## 🛠️ Tech Stack
 
-**Frontend**: 
-- **React** with **Tailwind CSS** for a visually appealing and responsive design.
-- **DaisyUI** and **Toastify** for seamless UI elements and notification handling.
-- **React Router** for SPA navigation.
-  
-**Backend**:
-- **Node.js** and **Express.js** for scalable server management.
-- **MongoDB** for dynamic data storage.
-- **Redis** for caching and fast data retrieval.
-  
-**Additional Tools**:
-- **Server-Sent Events (SSE)** for real-time updates.
-- **Razorpay** for secure payment processing.
-- **Lucid** for enhanced icons and visuals.
+**Frontend** (this repository):
+- **React** and **Vite**, with **React Router** and **Redux Toolkit**
+- Our own CSS for the look, plus **Tailwind CSS** and **daisyUI**
+- **GSAP** and **Lenis** for animation and smooth scrolling
+- **Lucide** icons and **React Hot Toast** messages
 
-## 📊 Real-Time Features
-
-- **Instant updates** across the platform through **Server-Sent Events**.
-- **Live status tracking** for bookings, property listings, and admin approvals.
-- **Graphical representations** in dashboards for quick data analysis.
+**Backend** ([separate repository](https://github.com/Chetan8299/stay-heaven-backend)):
+- **Node.js** and **Express**
+- **MongoDB** with **Mongoose**
+- **LangGraph** and **Google Gemini** for the chat assistant
+- **Razorpay** for payments, **Cloudinary** for photos and documents, **Nodemailer** for emails
 
 ## 🚧 Installation Guide
 
-1. **Clone the Repositories**:
-   - Frontend: [Link to Front-end GitHub Repo](https://github.com/Cyb3rGhoul/Stay-Heaven)
-   - Backend: [Link to Back-end GitHub Repo](https://github.com/Chetan8299/stay-heaven-backend)
+You need **Node.js 20 or newer** and a **MongoDB** database.
 
-2. **Setup Environment Variables**: 
-   - In both the frontend and backend, copy `.env.example` to `.env` and fill in your own values.
-
-3. **Install Dependencies**:
+1. **Clone both repositories**:
    ```bash
-   cd frontend
-   npm install
-   cd ../backend
-   npm install
+   git clone https://github.com/Chetan8299/stay-heaven-frontend-main.git
+   git clone https://github.com/Chetan8299/stay-heaven-backend.git
+   ```
 
+2. **Set the environment variables**: in each folder, copy `.env.example` to `.env` and fill in your own values. The comments in the file explain each one.
 
-4. **Run Application**:
-   - Frontend: `npm run dev` in the frontend directory.
-   - Backend: `npm run dev` in the backend directory.
+3. **Start the backend**:
+   ```bash
+   cd stay-heaven-backend
+   npm install
+   npm run dev
+   ```
+
+4. **Start the frontend** in a second terminal, then open http://localhost:5173:
+   ```bash
+   cd stay-heaven-frontend-main
+   npm install
+   npm run dev
+   ```
+
+Other commands: `npm run build` and `npm run lint` in the frontend, `npm test` in the backend.
+
+## ☁️ Deployment
+
+The frontend runs on **Vercel** and the backend on **Render**. If the website's address changes, update these on the backend, without a trailing slash:
+
+| Variable       | Value                                  | Used for                         |
+| -------------- | -------------------------------------- | -------------------------------- |
+| `CORS_ORIGIN`  | `https://stay-heaven-three.vercel.app` | Letting the website call the API |
+| `FRONTEND_URL` | `https://stay-heaven-three.vercel.app` | Links in emails and redirects    |
+
+On Vercel, `VITE_BACKEND_URL` must point to the backend. Redeploy after changing it, because it is built into the site.
 
 ## 📁 Folder Structure
 
@@ -80,6 +95,7 @@ src/
 │   ├── auth/
 │   ├── bookings/
 │   ├── chatbot/    No pages: it is a widget shown on every page
+│   ├── home/
 │   ├── hotels/
 │   ├── profile/
 │   └── seller/
@@ -96,7 +112,7 @@ Each feature separates its UI from its logic:
 | `components/` | UI that gets its data and handlers as props                       |
 | `pages/`      | One file per route: calls its hook and arranges the components    |
 
-Some features also have `lib/` (plain functions) or `data/` (constants).
+Some features also have `lib/` (plain functions), `data/` (constants) or `art/` (illustrations).
 
 To add a page, put its requests in `services/` and its data in `state/`, write a `useMyPage` hook, then a page that uses it. Never call the API or listen to live events from a component.
 
