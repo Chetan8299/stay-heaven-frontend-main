@@ -21,7 +21,7 @@ const SellerDashboard = () => {
         >
             <Stats
                 items={[
-                    ["Revenue", `₹${formatAmount(dashboard.revenue)}`],
+                    ["Confirmed sales", `₹${formatAmount(dashboard.revenue)}`],
                     ["Hotels", dashboard.hotels],
                     ["Confirmed bookings", dashboard.confirmedBookings],
                 ]}

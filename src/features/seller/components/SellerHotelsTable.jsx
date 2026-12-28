@@ -17,7 +17,7 @@ const SellerHotelsTable = ({ hotels, onEdit, onUndoDelete, onDelete, empty }) =>
             ),
         },
         { header: "Per night", cell: (hotel) => `₹${formatAmount(hotel.price)}` },
-        { header: "Revenue", cell: (hotel) => `₹${formatAmount(hotel.revenue)}` },
+        { header: "You earned", cell: (hotel) => `₹${formatAmount(hotel.revenue)}` },
         {
             header: "Status",
             cell: (hotel) => <StatusTag status={hotel.approvalStatus} />,

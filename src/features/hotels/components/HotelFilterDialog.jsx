@@ -7,8 +7,8 @@ const GROUPS = [
         options: [
             ["p-lowToHigh", "Lowest price"],
             ["p-highToLow", "Highest price"],
-            ["r-lowToHigh", "Lowest revenue"],
-            ["r-highToLow", "Highest revenue"],
+            ["r-lowToHigh", "Lowest earnings"],
+            ["r-highToLow", "Highest earnings"],
         ],
     },
     {

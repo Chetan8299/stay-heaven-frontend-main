@@ -22,7 +22,7 @@ const AdminHotels = () => {
                 }
                 columns={[
                     {
-                        header: "Revenue",
+                        header: "Host earned",
                         cell: (hotel) => `₹${formatAmount(hotel.revenue ?? 0)}`,
                     },
                     {

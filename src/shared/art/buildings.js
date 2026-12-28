@@ -66,3 +66,17 @@ export const towerArt = (n) => {
         },
     )}${arch(214, 616, 92, 90, WHITE)}${arch(224, 626, 72, 80, INK)}${repeat(5, (i) => `<path d="M${108 + i * 18} 632h18v22a9 9 0 0 1-18 0zM${320 + i * 18} 632h18v22a9 9 0 0 1-18 0z" fill="${i % 2 ? WHITE : RED}"/>`)}</g>`;
 };
+
+/** A small hotel for the loading screen. Its CSS switches on the .sh-lamp windows. */
+export const lampsArt = `${dome(150, 82, 74, HOT_PINK, "#bf2c65")}${box(50, 88, 200, 200, PINK)}${box(202, 88, 48, 200, "#f0588f")}${box(40, 78, 220, 16, WHITE, 5)}${repeat(
+    8,
+    (i) => {
+        const x = 67 + (i % 4) * 44,
+            y = 108 + ((i / 4) | 0) * 56;
+        return (
+            arch(x - 4, y - 4, 42, 44, WHITE) +
+            arch(x, y, 34, 40, INK) +
+            arch(x, y, 34, 40, MANGO, `class="sh-lamp" style="--n:${i}"`)
+        );
+    },
+)}${arch(121, 220, 58, 68, WHITE)}${arch(128, 227, 44, 61, INK)}${box(20, 288, 260, 8, INK, 4)}`;
