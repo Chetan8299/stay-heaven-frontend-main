@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { DARK_PANE } from "@/features/home/art/hero";
-import { INK, MANGO } from "@/features/home/art/shapes";
+import { INK, MANGO } from "@/shared/art/shapes";
 
 const LAST_ROOM = { x: 1100, y: 343, width: 116, height: 86 }; // the window we enter
 const HOTEL_X = 1100;

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motionAllowed } from "@/features/home/lib/motion";
+import { motionAllowed } from "@/shared/lib/motion";
 
 /**
  * Moves a sideways row by one card. It goes back to the start when contents

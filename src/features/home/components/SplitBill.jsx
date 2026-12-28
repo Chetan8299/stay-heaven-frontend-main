@@ -1,9 +1,9 @@
 import { bedArt } from "@/features/home/art/people";
 import useSplitBill from "@/features/home/hooks/useSplitBill";
 import { formatAmount } from "@/shared/lib/format";
-import { plural } from "@/features/home/lib/plural";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import { plural } from "@/shared/lib/plural";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 import Slider from "./Slider";
 
 const SplitBill = () => {

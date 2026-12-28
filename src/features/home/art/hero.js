@@ -14,8 +14,8 @@ import {
     dome,
     palm,
     repeat,
-} from "./shapes";
-import { roomArt } from "./room";
+} from "@/shared/art/shapes";
+import { roomArt } from "@/shared/art/room";
 
 /** The hotel street in the opening. heroCamera moves the parts named by data-part. */
 export const DARK_PANE = "#6b1a3c";

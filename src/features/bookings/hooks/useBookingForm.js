@@ -33,8 +33,8 @@ export default function useBookingForm(hotel) {
 
     const rooms = Math.ceil(guestNames.length / hotel.maxGuests);
     const hasDates = checkInDate && checkOutDate;
-    const days = hasDates ? countDays(checkInDate, checkOutDate) : 1;
-    const amount = hasDates ? rooms * hotel.price * days : 0;
+    const days = hasDates ? countDays(checkInDate, checkOutDate) : 0;
+    const amount = rooms * hotel.price * days;
 
     const handlePay = async (e) => {
         e.preventDefault();
@@ -55,8 +55,13 @@ export default function useBookingForm(hotel) {
         checkInDate,
         checkOutDate,
         rooms,
+        days,
         amount,
-        setCheckInDate: (date) => change({ checkInDate: date }),
+        setCheckInDate: (date) =>
+            change({
+                checkInDate: date,
+                checkOutDate: checkOutDate < date ? null : checkOutDate,
+            }),
         setCheckOutDate: (date) => change({ checkOutDate: date }),
         handleAddGuest: () => change({ guestNames: [...guestNames, {}] }),
         handleRemoveGuest: (index) =>

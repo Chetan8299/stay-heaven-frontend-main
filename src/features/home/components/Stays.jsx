@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { SORTS } from "@/features/home/lib/pickStays";
+import { SORTS } from "@/features/hotels/lib/pickStays";
 import useCarousel from "@/features/home/hooks/useCarousel";
-import PopHeading from "./PopHeading";
-import StayCard from "./StayCard";
+import PopHeading from "@/shared/components/PopHeading";
+import StayCard from "@/features/hotels/components/StayCard";
 
 const Stays = ({
     isLoading,

@@ -1,0 +1,39 @@
+/* Only what the search page adds to shared/styles/site.css. */
+.sh-search-top { background: var(--pink); }
+.sh-search-top .sh-search { margin-top: 28px; max-width: 720px; }
+
+.sh-results { --band: var(--sky); padding-top: clamp(40px, 5vw, 72px); min-height: 80vh; }
+.sh-results-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.sh-results-layout > :first-child { position: sticky; top: 84px; }
+.sh-filters { background: var(--mango); border-radius: 32px; padding: 22px 16px; }
+.sh-filters h2 { font-size: 25px; margin: 0 6px 14px; }
+.sh-filters .sh-switches + h2 { margin-top: 26px; }
+.sh-filters .sh-switches label { min-height: 50px; font-size: 19px; }
+.sh-filters-toggle { display: none; }
+.sh-range { height: 44px; margin: 0 6px; }
+.sh-range-track { top: 14px; height: 16px; border-radius: 8px; background: #ffe08a; }
+.sh-range-track-1 { background: var(--ink); }
+.sh-range-thumb { width: 40px; height: 40px; top: 2px; border-radius: 50%; background: var(--white); border: 6px solid var(--ink); cursor: grab; }
+.sh-range-ends { display: flex; justify-content: space-between; margin: 6px 6px 0; font-weight: 700; }
+.sh-filters .sh-text-btn { margin: 10px 6px 0; }
+
+.sh-results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
+.sh-results-bar h2 { font-size: clamp(28px, 3vw, 44px); overflow-wrap: anywhere; }
+.sh-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 20px; transition: opacity .2s; }
+.sh-results-grid[aria-busy="true"] { opacity: .5; }
+.sh-results-grid .sh-stay { animation: sh-arrive .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.sh-results-grid .sh-stay:nth-child(3n + 2) { animation-delay: .07s; }
+.sh-results-grid .sh-stay:nth-child(3n) { animation-delay: .14s; }
+@keyframes sh-arrive { from { opacity: 0; transform: translateY(50px) rotate(3deg); } }
+.sh-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 36px; }
+.sh-pages .sh-chip { min-width: 48px; padding: 6px 12px; display: grid; place-items: center; }
+.sh-pages .sh-chip:disabled { opacity: .4; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .sh-results-layout { grid-template-columns: minmax(0, 1fr); }
+  .sh-results-layout > :first-child { position: static; }
+  .sh-filters-toggle { display: inline-flex; }
+  .sh-filters { display: none; margin-top: 14px; }
+  .sh-filters.is-open { display: block; }
+  .sh-filters .sh-switches { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}

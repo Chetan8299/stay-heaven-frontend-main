@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { facadeArt } from "@/features/home/art/buildings";
-import Art from "./Art";
+import { facadeArt } from "@/shared/art/buildings";
+import Art from "@/shared/components/Art";
 
-/** The hotel's first photo, or a drawing when there is none or it fails. */
-const StayPhoto = ({ hotel, index }) => {
+/** A hotel's photo, or a drawing when there is none or it fails to load. */
+const StayPhoto = ({ src, index = 0 }) => {
     const [failed, setFailed] = useState(false);
-    const photo = hotel.images?.[0];
 
-    if (!photo || failed) {
+    if (!src || failed) {
         return (
             <Art
                 markup={facadeArt(index)}
@@ -19,7 +18,7 @@ const StayPhoto = ({ hotel, index }) => {
     }
     return (
         <img
-            src={photo}
+            src={src}
             alt=""
             loading="lazy"
             className="sh-photo"

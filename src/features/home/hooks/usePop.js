@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { motionAllowed } from "@/features/home/lib/motion";
+import { motionAllowed } from "@/shared/lib/motion";
 
 /** Bounces what find(element) returns, from the given state, when value changes. */
 export default function usePop(value, from, find = (element) => element) {

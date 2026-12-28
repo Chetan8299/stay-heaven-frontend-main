@@ -1,7 +1,7 @@
 import { heroArt } from "@/features/home/art/hero";
-import { allCities } from "@/features/hotels/data/cities";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import StaySearchForm from "@/features/hotels/components/StaySearchForm";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 
 const Hero = ({ heroRef, searchTerm, setSearchTerm, onSearch, scrollTo }) => (
     <div id="top" className="sh-hero" ref={heroRef}>
@@ -19,32 +19,11 @@ const Hero = ({ heroRef, searchTerm, setSearchTerm, onSearch, scrollTo }) => (
                     Find a room, book it and pay in minutes. Or tell the concierge what
                     you want.
                 </p>
-                <form
-                    className="sh-search"
-                    onSubmit={(e) => {
-                        e.preventDefault();
-                        onSearch(searchTerm.trim());
-                    }}
-                >
-                    <label htmlFor="home-search">
-                        Where to?
-                        <input
-                            id="home-search"
-                            type="text"
-                            list="home-cities"
-                            autoComplete="off"
-                            placeholder="City, state or hotel"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                        />
-                    </label>
-                    <datalist id="home-cities">
-                        {allCities.map(({ name }) => (
-                            <option key={name} value={name} />
-                        ))}
-                    </datalist>
-                    <button className="sh-btn">Find stays</button>
-                </form>
+                <StaySearchForm
+                    value={searchTerm}
+                    onChange={setSearchTerm}
+                    onSearch={onSearch}
+                />
             </div>
             <button
                 type="button"

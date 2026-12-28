@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { FACILITIES } from "@/features/hotels/data/facilities";
-import { hasFacility } from "@/features/home/lib/pickStays";
+import { hasFacility } from "@/features/hotels/lib/pickStays";
 import { formatAmount } from "@/shared/lib/format";
-import StayPhoto from "./StayPhoto";
+import StayPhoto from "@/features/hotels/components/StayPhoto";
 
 const StayCard = ({ hotel, index }) => (
     <article className="sh-stay">
-        <StayPhoto hotel={hotel} index={index} />
+        <StayPhoto src={hotel.images?.[0]} index={index} />
         <div>
             <h3>{hotel.title}</h3>
             <p className="sh-stay-row">

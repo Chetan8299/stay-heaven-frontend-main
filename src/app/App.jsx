@@ -10,8 +10,8 @@ const App = () => {
     // The admin and seller areas have their own navigation.
     const hasOwnLayout = area === "admin" || area === "seller";
 
-    // The home page has its own look, header and footer.
-    if (!area) {
+    // Pages in the new look bring their own header and footer.
+    if (!area || area === "search" || area === "hotel") {
         return (
             <main>
                 <Outlet />

@@ -1,80 +1,99 @@
-import useSearch from "@/features/hotels/hooks/useSearch";
-import {
-    Content,
-    ResultsGrid,
-    SearchResults,
-    Wrapper,
-} from "@/features/hotels/components/Search.styles";
-import SearchControls from "@/features/hotels/components/SearchControls";
+import SearchFilters from "@/features/hotels/components/SearchFilters";
 import SearchPagination from "@/features/hotels/components/SearchPagination";
-import SearchResultCard from "@/features/hotels/components/SearchResultCard";
-import Preloader from "@/shared/components/Preloader";
+import SearchResults from "@/features/hotels/components/SearchResults";
+import StaySearchForm from "@/features/hotels/components/StaySearchForm";
+import { sortOptions } from "@/features/hotels/data/sortOptions";
+import useSearch from "@/features/hotels/hooks/useSearch";
+import PopHeading from "@/shared/components/PopHeading";
+import SitePage from "@/shared/components/SitePage";
+import useSiteMotion from "@/shared/hooks/useSiteMotion";
+import "./Search.css";
 
 const Search = () => {
-    const {
-        isLoading,
-        search,
-        filterHandler,
-        filterOpen,
-        priceRange,
-        features,
-        sortOption,
-        resetHandler,
-        currentHotels,
-        openHotel,
-        totalPages,
-        currentPage,
-        setSearch,
-        toggleFilter,
-        setPriceRange,
-        handleFeatureChange,
-        setSortOption,
-        handlePageChange,
-    } = useSearch();
-
-    if (isLoading) return <Preloader />;
+    const search = useSearch();
+    const motion = useSiteMotion();
+    const { filterCount } = search;
 
     return (
-        <div className="">
-            <Wrapper>
-                <Content>
-                    <SearchResults>
-                        <SearchControls
-                            search={search}
-                            filterHandler={filterHandler}
-                            filterOpen={filterOpen}
-                            priceRange={priceRange}
-                            features={features}
-                            sortOption={sortOption}
-                            resetHandler={resetHandler}
-                            setSearch={setSearch}
-                            toggleFilter={toggleFilter}
-                            setPriceRange={setPriceRange}
-                            handleFeatureChange={handleFeatureChange}
-                            setSortOption={setSortOption}
+        <SitePage motion={motion}>
+            <section className="sh-page-top sh-search-top">
+                <div className="sh-in">
+                    <PopHeading as="h1">Pick a door</PopHeading>
+                    <StaySearchForm
+                        value={search.term}
+                        onChange={search.setTerm}
+                        onSearch={search.searchFor}
+                    />
+                </div>
+            </section>
+            <section id="results" className="sh-band sh-scallop sh-results">
+                <div className="sh-in sh-results-layout">
+                    <div>
+                        <button
+                            type="button"
+                            className="sh-btn sh-filters-toggle"
+                            aria-expanded={search.filtersOpen}
+                            aria-controls="filters"
+                            onClick={search.toggleFilters}
+                        >
+                            Filters{filterCount > 0 && ` (${filterCount})`}
+                        </button>
+                        <aside
+                            id="filters"
+                            aria-label="Filters"
+                            className={`sh-filters ${search.filtersOpen ? "is-open" : ""}`}
+                        >
+                            <SearchFilters {...search.filterProps} />
+                            {filterCount > 0 && (
+                                <button
+                                    type="button"
+                                    className="sh-text-btn"
+                                    onClick={search.clearAll}
+                                >
+                                    Clear everything
+                                </button>
+                            )}
+                        </aside>
+                    </div>
+                    <div>
+                        <div className="sh-results-bar">
+                            <h2 aria-live="polite">
+                                {search.isLoading ? "Looking..." : search.resultText}
+                            </h2>
+                            <select
+                                aria-label="Order"
+                                value={search.sortOption}
+                                onChange={(e) => search.setSortOption(e.target.value)}
+                            >
+                                {sortOptions.map(({ value, label }) => (
+                                    <option key={value} value={value}>
+                                        {label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <SearchResults
+                            stays={search.stays}
+                            isFirst={search.isFirst}
+                            isLoading={search.isLoading}
+                            failed={search.failed}
+                            retry={search.retry}
+                            clearAll={search.clearAll}
                         />
-                        <ResultsGrid className="results-grid">
-                            {currentHotels?.map((hotel) => (
-                                <SearchResultCard
-                                    key={hotel._id}
-                                    hotel={hotel}
-                                    openHotel={openHotel}
-                                />
-                            ))}
-                        </ResultsGrid>
-
-                        {/* Pagination Controls */}
-                        {totalPages > 1 && (
+                        {search.totalPages > 1 && !search.failed && (
                             <SearchPagination
-                                currentPage={currentPage}
-                                totalPages={totalPages}
-                                handlePageChange={handlePageChange}
+                                currentPage={search.currentPage}
+                                totalPages={search.totalPages}
+                                onChange={(page) => {
+                                    search.setCurrentPage(page);
+                                    motion.scrollTo("results");
+                                }}
                             />
                         )}
-                    </SearchResults>
-                </Content>
-            </Wrapper>
-        </div>
+                    </div>
+                </div>
+            </section>
+        </SitePage>
     );
 };
 

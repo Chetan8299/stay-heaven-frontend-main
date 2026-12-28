@@ -1,8 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+/** The top of the price slider. There it means this price or more. */
+export const MAX_PRICE = 50000;
+
 const NO_FILTERS = {
     term: "",
-    priceRange: [0, 50000],
+    priceRange: [0, MAX_PRICE],
     sortOption: null,
     features: {
         wifi: false,
@@ -37,8 +40,8 @@ const searchSlice = createSlice({
         setSortOption: (state, action) => {
             state.sortOption = action.payload;
         },
-        setFeature: (state, action) => {
-            state.features[action.payload.name] = action.payload.checked;
+        toggleFeature: (state, { payload: name }) => {
+            state.features[name] = !state.features[name];
         },
         resetFilters: (state) => ({ ...state, ...NO_FILTERS }),
         setResults: (state, action) => {
@@ -52,7 +55,7 @@ export const {
     setTerm,
     setPriceRange,
     setSortOption,
-    setFeature,
+    toggleFeature,
     resetFilters,
     setResults,
 } = searchSlice.actions;

@@ -1,8 +1,8 @@
 import { cityPosters } from "@/features/home/art/cityPosters";
 import useCityPicker from "@/features/home/hooks/useCityPicker";
 import { allCities, cities } from "@/features/hotels/data/cities";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 
 const moreCities = allCities.slice(cities.length);
 

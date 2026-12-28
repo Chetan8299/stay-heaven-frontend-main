@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cities } from "@/features/hotels/data/cities";
-import { inCity } from "@/features/home/lib/pickStays";
-import { plural } from "@/features/home/lib/plural";
+import { inCity } from "@/features/hotels/lib/pickStays";
+import { plural } from "@/shared/lib/plural";
 import usePop from "./usePop";
 
 export default function useCityPicker(hotels) {

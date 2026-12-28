@@ -9,7 +9,7 @@ import {
     box,
     circle,
     repeat,
-} from "./shapes";
+} from "@/shared/art/shapes";
 
 export const conciergeArt = `<ellipse cx="240" cy="300" rx="230" ry="220" fill="#5a1433"/><path d="M50 560q0-170 120-186h140q120 16 120 186z" fill="${HOT_PINK}"/><path d="M290 374q140 10 140 186H300z" fill="#bf2c65"/><path d="M196 370h88l-44 70z" fill="${WHITE}"/><path d="M212 396l28 14 28-14v34l-28-12-28 12z" fill="${INK}"/>${[460, 500, 540].map((y) => circle(210, y, 9, MANGO) + circle(270, y, 9, MANGO)).join("")}<path d="M54 470h62v20H48zm310 0h62l6 20h-68z" fill="${MANGO}"/>
 <g data-part="face"><rect x="204" y="320" width="72" height="66" rx="30" fill="#9c5529"/><ellipse cx="240" cy="260" rx="102" ry="108" fill="#b86a3c"/><path d="M240 368c60 0 102-46 102-108 0-20-4-38-12-54 0 80-30 130-90 162z" fill="#9c5529"/>${circle(138, 268, 20, "#b86a3c")}${circle(342, 268, 20, "#9c5529")}

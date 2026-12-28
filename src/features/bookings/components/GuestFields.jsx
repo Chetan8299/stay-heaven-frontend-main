@@ -1,47 +1,34 @@
-import {
-    FormItem,
-    GuestDetails,
-    RemoveGuestButton,
-} from "@/features/hotels/components/HotelDetails.styles";
+const FIELDS = [
+    { name: "firstName", label: "First name", type: "text" },
+    { name: "lastName", label: "Last name", type: "text" },
+    { name: "phoneNumber", label: "Phone number", type: "tel", maxLength: 10 },
+];
 
 const GuestFields = ({ guest, index, canRemove, onChange, onRemove }) => (
-    <GuestDetails>
-        <FormItem>
-            <label>Guest {index + 1} First Name</label>
-            <input
-                type="text"
-                value={guest.firstName ?? ""}
-                onChange={(e) => onChange(index, "firstName", e.target.value)}
-                minLength="1"
-                placeholder="Enter first name"
-            />
-        </FormItem>
-        <FormItem>
-            <label>Guest {index + 1} Last Name</label>
-            <input
-                type="text"
-                value={guest.lastName ?? ""}
-                onChange={(e) => onChange(index, "lastName", e.target.value)}
-                minLength="1"
-                placeholder="Enter last name"
-            />
-        </FormItem>
-        <FormItem>
-            <label>Guest {index + 1} Phone Number</label>
-            <input
-                type="tel"
-                value={guest.phoneNumber ?? ""}
-                maxLength="10"
-                onChange={(e) => onChange(index, "phoneNumber", e.target.value)}
-                placeholder="Enter phone number"
-            />
-        </FormItem>
+    <fieldset className="sh-guest">
+        <legend>Guest {index + 1}</legend>
+        {FIELDS.map(({ name, label, ...input }) => (
+            <label key={name} className="sh-field" htmlFor={`guest-${index}-${name}`}>
+                {label}
+                <input
+                    id={`guest-${index}-${name}`}
+                    value={guest[name] ?? ""}
+                    onChange={(e) => onChange(index, name, e.target.value)}
+                    {...input}
+                />
+            </label>
+        ))}
         {canRemove && (
-            <RemoveGuestButton type="button" onClick={() => onRemove(index)}>
-                Remove Guest
-            </RemoveGuestButton>
+            <button
+                type="button"
+                className="sh-text-btn"
+                aria-label={`Remove guest ${index + 1}`}
+                onClick={() => onRemove(index)}
+            >
+                Remove
+            </button>
         )}
-    </GuestDetails>
+    </fieldset>
 );
 
 export default GuestFields;

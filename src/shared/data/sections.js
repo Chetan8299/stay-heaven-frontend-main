@@ -1,4 +1,4 @@
-/** The home page sections people can jump to. */
+/** The home page sections people can jump to, from any page. */
 export const sections = [
     { id: "room", label: "What's in the room" },
     { id: "cities", label: "Cities" },

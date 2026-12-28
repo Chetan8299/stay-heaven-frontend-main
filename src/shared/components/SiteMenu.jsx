@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import useMenuKeys from "@/features/home/hooks/useMenuKeys";
-import { sections } from "@/features/home/data/sections";
+import useOverlayKeys from "@/shared/hooks/useOverlayKeys";
+import SectionLink from "@/shared/components/SectionLink";
+import { sections } from "@/shared/data/sections";
 
-const HomeMenu = ({
+const SiteMenu = ({
     isOpen,
     onClose,
     scrollTo,
@@ -12,12 +13,7 @@ const HomeMenu = ({
     canBecomeSeller,
     onLogout,
 }) => {
-    const closeRef = useMenuKeys(isOpen, onClose);
-
-    const openSection = (id) => {
-        onClose();
-        scrollTo(id);
-    };
+    const closeRef = useOverlayKeys(isOpen, onClose);
 
     return (
         <nav
@@ -25,15 +21,16 @@ const HomeMenu = ({
             className={`sh-menu ${isOpen ? "is-open" : ""}`}
             aria-label="Main"
             data-lenis-prevent
+            data-overlay
         >
             <button type="button" ref={closeRef} className="sh-btn" onClick={onClose}>
                 Close
             </button>
             <div className="sh-menu-main">
                 {sections.map(({ id, label }) => (
-                    <button type="button" key={id} onClick={() => openSection(id)}>
+                    <SectionLink key={id} id={id} scrollTo={scrollTo} onClick={onClose}>
                         {label}
-                    </button>
+                    </SectionLink>
                 ))}
             </div>
             <div className="sh-menu-account">
@@ -63,4 +60,4 @@ const HomeMenu = ({
     );
 };
 
-export default HomeMenu;
+export default SiteMenu;

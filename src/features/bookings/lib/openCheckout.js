@@ -42,6 +42,6 @@ export default async function openCheckout({
             email: user.email,
             contact: user.phoneNumber,
         },
-        theme: { color: "#4CAF50" },
+        theme: { color: "#3b0a20" },
     }).open();
 }

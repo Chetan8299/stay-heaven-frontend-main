@@ -1,7 +1,8 @@
-import { sections } from "@/features/home/data/sections";
+import SectionLink from "@/shared/components/SectionLink";
+import { sections } from "@/shared/data/sections";
 import { socialLinks, supportLinks } from "@/shared/data/footerLinks";
 
-const HomeFooter = ({ scrollTo }) => (
+const SiteFooter = ({ scrollTo }) => (
     <footer className="sh-footer">
         <div className="sh-footer-grid">
             <p className="sh-lead">
@@ -11,9 +12,9 @@ const HomeFooter = ({ scrollTo }) => (
             <nav aria-label="Explore">
                 <h3>Explore</h3>
                 {sections.map(({ id, label }) => (
-                    <button type="button" key={id} onClick={() => scrollTo(id)}>
+                    <SectionLink key={id} id={id} scrollTo={scrollTo}>
                         {label}
-                    </button>
+                    </SectionLink>
                 ))}
             </nav>
             <nav aria-label="Support">
@@ -51,4 +52,4 @@ const HomeFooter = ({ scrollTo }) => (
     </footer>
 );
 
-export default HomeFooter;
+export default SiteFooter;

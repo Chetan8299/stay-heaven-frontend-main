@@ -1,48 +1,13 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import createHeroCamera from "@/features/home/lib/heroCamera";
-import { motionAllowed } from "@/features/home/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const tilt = (i) => [-14, 9, -6, 16, -10][i % 5];
-
-/** Eases elements into place while their section scrolls into view. */
-function slideIn(selector, from, end = "top 45%") {
-    for (const element of gsap.utils.toArray(selector)) {
-        gsap.from(element, {
-            ...from,
-            ease: "none",
-            scrollTrigger: { trigger: element, start: "top bottom", end, scrub: true },
-        });
-    }
-}
-
-function animateHeadings(root) {
-    const bounce = {
-        yPercent: 80,
-        scaleY: 0.3,
-        rotation: tilt,
-        duration: 1.1,
-        stagger: 0.022,
-        ease: "elastic.out(1, 0.6)",
-    };
-    for (const heading of root.querySelectorAll("[data-pop]")) {
-        gsap.from(heading.querySelectorAll(".sh-letter"), {
-            ...bounce,
-            scrollTrigger: { trigger: heading, start: "top 88%" },
-        });
-    }
-}
+import useSiteMotion from "@/shared/hooks/useSiteMotion";
+import { slideIn } from "@/shared/lib/scrollMotion";
 
 function animateSections() {
-    slideIn("[data-grow]", { scale: 0.86, rotation: -3 }, "top 35%");
-    slideIn("[data-slide]", { x: 260 });
-    slideIn("[data-swing]", { rotation: 4, y: 80 });
     slideIn('[data-part="concierge"]', { yPercent: 22 }, "bottom bottom");
-    slideIn("[data-rise]", { yPercent: 26 }, "bottom bottom");
     gsap.from("[data-names] button", {
         x: (i) => (i % 2 ? 70 : -70),
         ease: "none",
@@ -78,17 +43,6 @@ function animateSections() {
             },
         });
     });
-    gsap.from("[data-wordmark] .sh-letter", {
-        yPercent: (i) => 30 + i * 9,
-        rotation: tilt,
-        ease: "none",
-        scrollTrigger: {
-            trigger: ".sh-footer",
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: 0.5,
-        },
-    });
 }
 
 /** The concierge looks at the pointer. Returns a function that stops it. */
@@ -114,88 +68,40 @@ function followPointer(root) {
     return () => window.removeEventListener("pointermove", look);
 }
 
-/** Smooth scrolling. Returns the scroller and a function that stops it. */
-function startSmoothScroll() {
-    const lenis = new Lenis({ lerp: 0.095 });
-    const tick = (time) => lenis.raf(time * 1000);
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return {
-        lenis,
-        stop: () => {
-            gsap.ticker.remove(tick);
-            gsap.ticker.lagSmoothing(500, 33);
-            lenis.destroy();
-        },
-    };
-}
-
-/**
- * All of the home page's scroll animation. Nothing depends on it: with reduced
- * motion the page is complete and still.
- */
-export default function useHomeMotion() {
-    const rootRef = useRef(null);
+/** The home page's own animation, on top of what every page does. */
+export default function useHomeMotion({ isLoading }) {
     const heroRef = useRef(null);
-    const lenisRef = useRef(null);
+    const cameraRef = useRef(null);
+    const { hash } = useLocation();
 
     useLayoutEffect(() => {
-        const root = rootRef.current;
         const camera = createHeroCamera(heroRef.current);
+        cameraRef.current = camera;
         camera.render(0);
         window.addEventListener("resize", camera.resize);
-        const cleanups = [() => window.removeEventListener("resize", camera.resize)];
+        return () => window.removeEventListener("resize", camera.resize);
+    }, []);
 
-        if (motionAllowed()) {
-            root.classList.add("sh-motion"); // makes the hero tall enough to scroll
-            const { lenis, stop } = startSmoothScroll();
-            lenisRef.current = lenis;
-
-            const context = gsap.context(() => {
-                ScrollTrigger.create({
-                    trigger: heroRef.current,
-                    start: "top top",
-                    end: "bottom bottom",
-                    onUpdate: ({ progress }) => camera.render(progress),
-                    onRefresh: ({ progress }) => camera.render(progress),
-                });
-                animateHeadings(root);
-                animateSections();
-            }, root);
-
-            // Hotels and fonts arrive late and move what is below them.
-            let timer;
-            const observer = new ResizeObserver(() => {
-                clearTimeout(timer);
-                timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+    const motion = useSiteMotion({
+        animate: (root) => {
+            const moveCamera = ({ progress }) => cameraRef.current.render(progress);
+            ScrollTrigger.create({
+                trigger: heroRef.current,
+                start: "top top",
+                end: "bottom bottom",
+                onUpdate: moveCamera,
+                onRefresh: moveCamera,
             });
-            observer.observe(root);
+            animateSections();
+            return followPointer(root);
+        },
+    });
 
-            cleanups.push(followPointer(root), stop, () => {
-                clearTimeout(timer);
-                observer.disconnect();
-                context.revert();
-                lenisRef.current = null;
-            });
-        }
-        return () => cleanups.forEach((cleanup) => cleanup());
-    }, []);
+    // Other pages link to sections, like /#stays. Those move until hotels load.
+    const { scrollTo } = motion;
+    useEffect(() => {
+        if (!isLoading && hash) scrollTo(hash.slice(1));
+    }, [isLoading, hash, scrollTo]);
 
-    // The next page starts at its top, not where this one was left.
-    useEffect(() => () => window.scrollTo(0, 0), []);
-
-    const scrollTo = useCallback((id) => {
-        const section = document.getElementById(id);
-        if (lenisRef.current) {
-            lenisRef.current.scrollTo(section, { duration: 1.5, force: true });
-        } else section.scrollIntoView();
-    }, []);
-
-    const holdScroll = useCallback((hold) => {
-        if (hold) lenisRef.current?.stop();
-        else lenisRef.current?.start();
-    }, []);
-
-    return { rootRef, heroRef, scrollTo, holdScroll };
+    return { motion, heroRef };
 }

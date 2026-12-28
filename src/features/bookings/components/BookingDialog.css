@@ -1,0 +1,22 @@
+.sh-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: #3b0a20cc; overflow-y: auto; }
+.sh-dialog { width: min(760px, 100%); background: var(--mango); border-radius: 36px; padding: clamp(18px, 3vw, 34px); }
+.sh-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.sh-dialog h2 { font-size: clamp(28px, 4vw, 44px); overflow-wrap: anywhere; min-width: 0; }
+.sh-dialog form { display: grid; gap: 14px; justify-items: start; }
+.sh-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.sh-guest { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; background: #ffe08a; border-radius: 24px; padding: 16px; }
+.sh-guest legend { float: left; grid-column: 1 / -1; font-family: var(--fat); font-size: 21px; }
+.sh-guest .sh-text-btn { grid-column: 1 / -1; justify-self: start; margin: 0; }
+.sh-total { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-top: 3px solid var(--ink); margin-top: 8px; padding-top: 18px; }
+.sh-total .sh-price { display: block; font-size: 40px; font-variant-numeric: tabular-nums; }
+
+.sh .react-datepicker { font: inherit; font-size: 15px; color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; background: var(--white); }
+.sh .react-datepicker-popper { z-index: 5; }
+.sh .react-datepicker__triangle { display: none; }
+.sh .react-datepicker__header { background: var(--pink); border: 0; }
+.sh .react-datepicker__current-month { font-family: var(--fat); font-weight: 400; font-size: 19px; color: var(--ink); }
+.sh .react-datepicker__day-name, .sh .react-datepicker__day { width: 2.5rem; line-height: 2.5rem; margin: 1px; color: inherit; }
+.sh .react-datepicker__day:hover { background: var(--sky); border-radius: 12px; }
+.sh .react-datepicker__day--selected, .sh .react-datepicker__day--keyboard-selected { background: var(--ink); color: var(--white); border-radius: 12px; }
+.sh .react-datepicker__day--disabled { opacity: .35; }
+.sh .react-datepicker__navigation-icon::before { border-color: var(--ink); }

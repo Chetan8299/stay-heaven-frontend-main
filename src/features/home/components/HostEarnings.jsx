@@ -1,8 +1,8 @@
-import { towerArt } from "@/features/home/art/buildings";
+import { towerArt } from "@/shared/art/buildings";
 import useHostEarnings from "@/features/home/hooks/useHostEarnings";
 import { formatAmount } from "@/shared/lib/format";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 import Slider from "./Slider";
 
 const HostEarnings = ({ startHosting, hostButtonText }) => {

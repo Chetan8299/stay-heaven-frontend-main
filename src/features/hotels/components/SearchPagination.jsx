@@ -1,39 +1,38 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import {
-    NavigationButton,
-    PageButton,
-    PaginationContainer,
-    PaginationNumbers,
-} from "@/features/hotels/components/Search.styles";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const SearchPagination = ({ currentPage, totalPages, handlePageChange }) => (
-    <PaginationContainer>
-        <NavigationButton
-            onClick={() => handlePageChange(currentPage - 1)}
+const SearchPagination = ({ currentPage, totalPages, onChange }) => (
+    <nav className="sh-pages" aria-label="Pages of stays">
+        <button
+            type="button"
+            className="sh-chip"
+            aria-label="Previous page"
             disabled={currentPage === 1}
+            onClick={() => onChange(currentPage - 1)}
         >
-            <ChevronLeft size={20} />
-        </NavigationButton>
-
-        <PaginationNumbers>
-            {Array.from({ length: totalPages }, (_, i) => i + 1)?.map((pageNum) => (
-                <PageButton
-                    key={pageNum}
-                    onClick={() => handlePageChange(pageNum)}
-                    active={pageNum === currentPage}
-                >
-                    {pageNum}
-                </PageButton>
-            ))}
-        </PaginationNumbers>
-
-        <NavigationButton
-            onClick={() => handlePageChange(currentPage + 1)}
+            <ArrowLeft strokeWidth={3} />
+        </button>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            <button
+                type="button"
+                key={page}
+                className="sh-chip"
+                aria-label={`Page ${page}`}
+                aria-current={page === currentPage ? "page" : undefined}
+                onClick={() => onChange(page)}
+            >
+                {page}
+            </button>
+        ))}
+        <button
+            type="button"
+            className="sh-chip"
+            aria-label="Next page"
             disabled={currentPage === totalPages}
+            onClick={() => onChange(currentPage + 1)}
         >
-            <ChevronRight size={20} />
-        </NavigationButton>
-    </PaginationContainer>
+            <ArrowRight strokeWidth={3} />
+        </button>
+    </nav>
 );
 
 export default SearchPagination;

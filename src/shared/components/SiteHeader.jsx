@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import useNavbar from "@/shared/hooks/useNavbar";
-import BrandMark from "./BrandMark";
-import HomeMenu from "./HomeMenu";
+import BrandMark from "@/shared/components/BrandMark";
+import SiteMenu from "@/shared/components/SiteMenu";
 
-const HomeHeader = ({ scrollTo, holdScroll }) => {
+const SiteHeader = ({ scrollTo, holdScroll }) => {
     const nav = useNavbar();
 
     const setMenu = (open) => {
@@ -25,15 +25,15 @@ const HomeHeader = ({ scrollTo, holdScroll }) => {
                     <i className="sh-bars" />
                     Menu
                 </button>
-                <button
-                    type="button"
+                <Link
+                    to="/"
                     className="sh-logo"
-                    aria-label="StayHeaven, back to top"
-                    onClick={() => scrollTo("top")}
+                    aria-label="StayHeaven home"
+                    onClick={() => scrollTo?.("top")}
                 >
                     <BrandMark />
                     <span>stayheaven</span>
-                </button>
+                </Link>
                 {nav.isLoggedIn ? (
                     <Link to="/profile" className="sh-avatar" aria-label="Your profile">
                         <img src={nav.profileImage} alt="" />
@@ -44,7 +44,7 @@ const HomeHeader = ({ scrollTo, holdScroll }) => {
                     </Link>
                 )}
             </header>
-            <HomeMenu
+            <SiteMenu
                 isOpen={nav.menuOpen}
                 onClose={() => setMenu(false)}
                 scrollTo={scrollTo}
@@ -58,4 +58,4 @@ const HomeHeader = ({ scrollTo, holdScroll }) => {
     );
 };
 
-export default HomeHeader;
+export default SiteHeader;

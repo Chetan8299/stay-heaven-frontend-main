@@ -1,7 +1,7 @@
-import { FACILITIES } from "@/features/hotels/data/facilities";
-import { roomArt } from "@/features/home/art/room";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import FacilitySwitches from "@/features/hotels/components/FacilitySwitches";
+import { roomArt, roomClass } from "@/shared/art/room";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 
 const art = roomArt("switch-room");
 
@@ -20,24 +20,14 @@ const RoomSwitches = ({ wanted, toggleFacility, matchText, scrollTo }) => (
                     markup={art}
                     viewBox="0 0 1200 900"
                     label="A hotel room showing the facilities you switch on"
-                    className={wanted.map((name) => `has-${name}`).join(" ")}
+                    className={roomClass(wanted)}
                     data-grow
                 />
                 <div>
-                    <div className="sh-switches">
-                        {FACILITIES.map(({ name, label }) => (
-                            <label key={name} htmlFor={`switch-${name}`}>
-                                {label}
-                                <input
-                                    id={`switch-${name}`}
-                                    type="checkbox"
-                                    role="switch"
-                                    checked={wanted.includes(name)}
-                                    onChange={() => toggleFacility(name)}
-                                />
-                            </label>
-                        ))}
-                    </div>
+                    <FacilitySwitches
+                        isOn={(name) => wanted.includes(name)}
+                        onToggle={toggleFacility}
+                    />
                     <div className="sh-match">
                         <span aria-live="polite">{matchText}</span>
                         <button

@@ -1,61 +1,54 @@
-import { Map } from "lucide-react";
-import {
-    City,
-    Description,
-    GuestFavourite,
-    GuestReviews,
-    Left,
-    PinCode,
-    RatingValue,
-    RatingWrapper,
-    ReviewCount,
-    State,
-    StyledRating,
-} from "@/features/hotels/components/HotelDetails.styles";
-import HotelFeatures from "@/features/hotels/components/HotelFeatures";
+import { MapPin } from "lucide-react";
+import { FACILITIES } from "@/features/hotels/data/facilities";
+import { hasFacility } from "@/features/hotels/lib/pickStays";
+import { roomArt, roomClass } from "@/shared/art/room";
+import Art from "@/shared/components/Art";
 
-const HotelInfo = ({ hotelRating, reviews, hotel, openMap }) => (
-    <Left>
-        <GuestReviews>
-            <GuestFavourite>Guest favourite</GuestFavourite>
-            <RatingWrapper>
-                <RatingValue>{hotelRating}</RatingValue>
-                <StyledRating
-                    name="half-rating"
-                    precision={0.5}
-                    value={hotelRating}
-                    readOnly
-                />
-            </RatingWrapper>
-            <ReviewCount>{reviews.length} Reviews</ReviewCount>
-        </GuestReviews>
+const art = roomArt("hotel-room");
 
-        <HotelFeatures facilities={hotel.facilities} />
+const HotelInfo = ({ hotel, openMap }) => {
+    const facilities = FACILITIES.filter(({ name }) => hasFacility(hotel, name));
 
-        <Description>
-            <p>Description: {hotel.description}</p>
-        </Description>
-        <div className="flex items-center gap-4">
-            <p className="text-gray-700">Address: {hotel.address}</p>
-            <button
-                onClick={openMap}
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-md transition-colors"
-                title="View on Map"
-            >
-                <Map size={18} className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-                <span className="hidden md:inline">View on Map</span>
-            </button>
+    return (
+        <div className="sh-hotel-info">
+            <section>
+                <h2>About this stay</h2>
+                <p className="sh-description">{hotel.description}</p>
+            </section>
+            {facilities.length > 0 && (
+                <section>
+                    <h2>What&apos;s in the room</h2>
+                    <ul className="sh-facilities">
+                        {facilities.map(({ name, label, Icon }) => (
+                            <li key={name}>
+                                <Icon aria-hidden="true" />
+                                {label}
+                            </li>
+                        ))}
+                    </ul>
+                    <Art
+                        markup={art}
+                        viewBox="0 0 1200 900"
+                        className={roomClass(facilities.map(({ name }) => name))}
+                    />
+                    <p className="sh-note">Our drawing, not the actual room.</p>
+                </section>
+            )}
+            <section>
+                <h2>Finding it</h2>
+                <address>
+                    {hotel.address}
+                    <br />
+                    <span className="sh-place">{hotel.city}</span>, {hotel.state}{" "}
+                    {hotel.pinCode}
+                </address>
+                <button type="button" className="sh-btn" onClick={openMap}>
+                    <MapPin size={20} strokeWidth={3} />
+                    Get directions
+                </button>
+            </section>
         </div>
-        <City>
-            <p>City: {hotel.city}</p>
-        </City>
-        <State>
-            <p>State: {hotel.state}</p>
-        </State>
-        <PinCode>
-            <p>Pin Code: {hotel.pinCode}</p>
-        </PinCode>
-    </Left>
-);
+    );
+};
 
 export default HotelInfo;

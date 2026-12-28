@@ -14,7 +14,7 @@ import {
     dome,
     palm,
     repeat,
-} from "./shapes";
+} from "@/shared/art/shapes";
 
 const STYLES = [
     { c: PINK, t: MANGO, roof: "dome" },

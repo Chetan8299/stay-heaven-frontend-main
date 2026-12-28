@@ -1,6 +1,6 @@
 import { bookingSteps } from "@/features/home/data/bookingSteps";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
 
 const HowItWorks = () => (
     <section id="how" className="sh-band sh-scallop sh-how">

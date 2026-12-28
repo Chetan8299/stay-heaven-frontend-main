@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import useBookingForm from "@/features/bookings/hooks/useBookingForm";
@@ -12,6 +13,7 @@ export default function useHotelDetails() {
     const hotel = useSelector((state) => state.hotels.hotel);
     const booking = useBookingForm(hotel);
     const reviews = useReviews();
+    const [openedPhoto, setOpenedPhoto] = useState(null);
     const dispatch = useDispatch();
 
     const { isLoading } = useLoad(async () => {
@@ -24,23 +26,31 @@ export default function useHotelDetails() {
     }, []);
 
     return {
-        ...booking,
-        ...reviews,
+        booking,
+        reviews,
         isLoading,
         hotel,
+        openedPhoto,
+        openPhoto: setOpenedPhoto,
+        closePhoto: () => setOpenedPhoto(null),
         handleShare: async () => {
+            const url = window.location.href;
             try {
-                await navigator.share({
-                    title: "Horizon Tower - Stunning Four Bedroom",
-                    text: "Check out this property!",
-                    url: window.location.href,
-                });
+                if (navigator.share) {
+                    await navigator.share({ title: hotel.title, url });
+                    return;
+                }
+                await navigator.clipboard.writeText(url);
+                toast.success("Link copied");
             } catch (error) {
-                console.error("Error sharing:", error);
+                // AbortError: the visitor closed the share window.
+                if (error.name !== "AbortError") toast.error("Couldn't share the link");
             }
         },
         openMap: () => {
-            const destination = encodeURIComponent(hotel.address);
+            const destination = encodeURIComponent(
+                `${hotel.title}, ${hotel.address}, ${hotel.city} ${hotel.pinCode}`,
+            );
             window.open(
                 `https://www.google.com/maps/dir/?api=1&destination=${destination}`,
                 "_blank",

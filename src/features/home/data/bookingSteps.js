@@ -1,4 +1,4 @@
-import { MANGO, PINK, SKY, WHITE } from "@/features/home/art/shapes";
+import { MANGO, PINK, SKY, WHITE } from "@/shared/art/shapes";
 import { calendarArt, keyArt, paymentArt, searchArt } from "@/features/home/art/steps";
 
 export const bookingSteps = [

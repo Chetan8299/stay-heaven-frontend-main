@@ -9,8 +9,8 @@ import {
     setHotels,
 } from "@/features/hotels/state/hotelsSlice";
 import { startSearch } from "@/features/hotels/state/searchSlice";
-import { cityNames, pickStays, withFacilities } from "@/features/home/lib/pickStays";
-import { plural } from "@/features/home/lib/plural";
+import { cityNames, pickStays, withFacilities } from "@/features/hotels/lib/pickStays";
+import { plural } from "@/shared/lib/plural";
 import useLiveEvent from "@/shared/hooks/useLiveEvent";
 import useLoad from "@/shared/hooks/useLoad";
 

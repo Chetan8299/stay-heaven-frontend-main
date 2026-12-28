@@ -10,7 +10,7 @@ import {
     box,
     circle,
     repeat,
-} from "./shapes";
+} from "@/shared/art/shapes";
 
 export const searchArt = `${circle(120, 110, 84, INK)}${circle(120, 110, 62, SKY)}${arch(92, 84, 56, 72, PINK)}<path d="M184 172l66 62" stroke="${INK}" stroke-width="30" stroke-linecap="round"/>`;
 export const calendarArt = `${box(30, 36, 230, 196, WHITE, 24)}<path d="M30 92V60a24 24 0 0 1 24-24h182a24 24 0 0 1 24 24v32z" fill="${RED}"/><path d="M86 18v40m118-40v40" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>${repeat(10, (i) => box(50 + (i % 5) * 40, 112 + ((i / 5) | 0) * 52, 30, 38, i > 1 && i < 5 ? MANGO : "#ffe3ee", 8))}`;

@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { conciergeArt } from "@/features/home/art/people";
 import { conciergePrompts } from "@/features/home/data/conciergePrompts";
 import { formatAmount } from "@/shared/lib/format";
-import Art from "./Art";
-import PopHeading from "./PopHeading";
-import StayPhoto from "./StayPhoto";
+import Art from "@/shared/components/Art";
+import PopHeading from "@/shared/components/PopHeading";
+import StayPhoto from "@/features/hotels/components/StayPhoto";
 
 const Concierge = ({ example, isLoggedIn, askConcierge }) => (
     <section id="concierge" className="sh-band sh-scallop sh-concierge">
@@ -39,7 +39,10 @@ const Concierge = ({ example, isLoggedIn, askConcierge }) => (
                                         to={`/hotel/${example._id}`}
                                         className="sh-hit"
                                     >
-                                        <StayPhoto hotel={example} index={1} />
+                                        <StayPhoto
+                                            src={example.images?.[0]}
+                                            index={1}
+                                        />
                                         <span>
                                             <b>{example.title}</b>
                                             {example.city}

@@ -14,7 +14,7 @@ import {
     dome,
     palm,
     repeat,
-} from "./shapes";
+} from "@/shared/art/shapes";
 
 const water = (y, f) =>
     box(0, y, 400, 400 - y, f) +

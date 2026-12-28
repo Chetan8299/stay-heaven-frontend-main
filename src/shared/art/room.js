@@ -11,7 +11,7 @@ import {
     box,
     circle,
     repeat,
-} from "./shapes";
+} from "@/shared/art/shapes";
 
 /** A guest asleep at night. Groups with data-f are the facilities. id must be unique on the page. */
 export const roomArt = (
@@ -35,3 +35,7 @@ ${arch(800, 110, 250, 380, WHITE)}${arch(820, 130, 210, 344, INK)}<g clip-path="
 <g class="sh-fx" data-f="breakfast"><path d="M500 806h250l-22 28H522z" fill="${WHITE}"/><ellipse cx="625" cy="806" rx="126" ry="18" fill="#ffe3ee"/><path d="M530 800q90-66 170-6z" fill="#e79a2c"/><path d="M560 792q60-40 110-6" fill="none" stroke="#a85a10" stroke-width="5"/><rect x="694" y="776" width="34" height="26" rx="6" fill="${LEAF}"/><path d="M704 766q-6-10 0-18m14 18q-6-10 0-18" stroke="${WHITE}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 <g class="sh-fx" data-f="kitchen"><rect x="900" y="560" width="230" height="200" rx="14" fill="${LEAF}"/><rect x="1015" y="560" width="115" height="200" rx="14" fill="#085a44"/><rect x="885" y="545" width="260" height="24" rx="8" fill="${WHITE}"/><path d="M940 545q-6-66 50-66t50 66z" fill="${RED}"/><path d="M1036 500q34-4 40 26M960 486q30-44 60 0" fill="none" stroke="${INK}" stroke-width="10"/><circle cx="960" cy="660" r="9" fill="${MANGO}"/><circle cx="1070" cy="660" r="9" fill="${MANGO}"/></g>
 <g class="sh-fx" data-f="gym"><path d="M220 820h140" stroke="${WHITE}" stroke-width="16"/>${box(196, 780, 24, 80, INK, 8)}${box(172, 794, 20, 52, INK, 8)}${box(360, 780, 24, 80, INK, 8)}${box(388, 794, 20, 52, INK, 8)}</g>`;
+
+/** The class that makes these facilities appear in the room. */
+export const roomClass = (names) =>
+    ["sh-room-art", ...names.map((name) => `has-${name}`)].join(" ");
