@@ -16,9 +16,9 @@ const ChatPanel = ({
     return (
         <section
             aria-label="Stay Heaven assistant"
-            className="fixed bottom-4 right-4 z-40 flex h-[32rem] max-h-[80vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-lg bg-white font-normal shadow-2xl"
+            className="fixed bottom-4 right-4 z-40 flex h-[32rem] max-h-[80vh] w-[22rem] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl bg-white font-normal shadow-2xl"
         >
-            <header className="flex items-center justify-between bg-emerald-600 px-4 py-3 text-white">
+            <header className="flex items-center justify-between bg-[#3b0a20] px-4 py-3 text-white">
                 <h2 className="text-lg font-semibold">Stay Heaven assistant</h2>
                 <button type="button" aria-label="Close chat" onClick={onClose}>
                     <X className="h-5 w-5" />
@@ -26,6 +26,7 @@ const ChatPanel = ({
             </header>
             <div
                 aria-live="polite"
+                data-lenis-prevent // scrolls by itself, not with the home page
                 className="flex-1 space-y-3 overflow-y-auto bg-gray-50 p-4"
             >
                 {messages.map((message, index) => (
@@ -53,7 +54,7 @@ const ChatPanel = ({
                     type="submit"
                     aria-label="Send"
                     disabled={isSending || !text.trim()}
-                    className="rounded-md bg-emerald-600 px-3 text-white hover:bg-emerald-700 disabled:opacity-50"
+                    className="rounded-md bg-[#3b0a20] px-3 text-white hover:bg-[#6b1a3c] disabled:opacity-50"
                 >
                     <Send className="h-4 w-4" />
                 </button>

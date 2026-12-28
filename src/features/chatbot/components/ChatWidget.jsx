@@ -24,7 +24,7 @@ const ChatWidget = () => {
                 type="button"
                 aria-label="Open chat"
                 onClick={openChat}
-                className="fixed bottom-6 right-6 z-40 rounded-full bg-emerald-600 p-4 text-white shadow-lg hover:bg-emerald-700"
+                className="fixed bottom-6 right-6 z-40 rounded-full border-[3px] border-[#3b0a20] bg-[#ff7bac] p-4 text-[#3b0a20] hover:bg-[#ffc629]"
             >
                 <MessageCircle className="h-6 w-6" />
             </button>

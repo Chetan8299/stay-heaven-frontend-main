@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "@/app/App";
-import Home from "@/features/hotels/pages/Home";
+import Home from "@/features/home/pages/Home";
 import SignUp from "@/features/auth/pages/SignUp";
 import Login from "@/features/auth/pages/Login";
 import Search from "@/features/hotels/pages/Search";

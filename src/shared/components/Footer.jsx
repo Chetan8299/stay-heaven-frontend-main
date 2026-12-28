@@ -1,31 +1,7 @@
-import { Instagram, Twitter, Linkedin, Mail } from "lucide-react";
 import logo from "@/shared/assets/logo.png";
+import { socialLinks, supportLinks } from "@/shared/data/footerLinks";
 
 const Footer = () => {
-    const socialLinks = [
-        {
-            icon: Instagram,
-            href: "https://instagram.com/stayheaven",
-            label: "Instagram",
-        },
-        { icon: Twitter, href: "https://twitter.com/stayheaven", label: "Twitter" },
-        {
-            icon: Linkedin,
-            href: "https://linkedin.com/company/stayheaven",
-            label: "LinkedIn",
-        },
-        { icon: Mail, href: "mailto:support@stayheaven.com", label: "Email" },
-    ];
-
-    const supportLinks = [
-        { href: "#help-centre", text: "Help Centre" },
-        { href: "#aircover", text: "AirCover" },
-        { href: "#anti-discrimination", text: "Anti-discrimination" },
-        { href: "#disability-support", text: "Disability support" },
-        { href: "#cancellation-options", text: "Cancellation options" },
-        { href: "#report-concern", text: "Report neighbourhood concern" },
-    ];
-
     return (
         <footer className="bg-white text-emerald-950 py-12 font-['Josefin_Sans']">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

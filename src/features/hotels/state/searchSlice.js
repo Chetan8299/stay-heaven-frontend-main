@@ -18,12 +18,16 @@ const searchSlice = createSlice({
     name: "search",
     initialState: { ...NO_FILTERS, results: [] },
     reducers: {
-        /** Starts a new search from the home page, without old filters. */
-        startSearch: (state, action) => ({
-            ...state,
-            ...NO_FILTERS,
-            term: action.payload,
-        }),
+        /** Starts a new search from the home page, without old filters except the wanted facilities. */
+        startSearch: (state, { payload: { term, facilities } }) => {
+            Object.assign(state, NO_FILTERS, { term });
+            state.features = Object.fromEntries(
+                Object.keys(NO_FILTERS.features).map((name) => [
+                    name,
+                    facilities.includes(name),
+                ]),
+            );
+        },
         setTerm: (state, action) => {
             state.term = action.payload;
         },

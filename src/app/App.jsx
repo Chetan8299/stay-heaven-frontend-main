@@ -10,6 +10,16 @@ const App = () => {
     // The admin and seller areas have their own navigation.
     const hasOwnLayout = area === "admin" || area === "seller";
 
+    // The home page has its own look, header and footer.
+    if (!area) {
+        return (
+            <main>
+                <Outlet />
+                <ChatWidget />
+            </main>
+        );
+    }
+
     return (
         <div className="h-screen scrollbar scrollbar-thumb-rounded relative">
             <GlobalStyles />
