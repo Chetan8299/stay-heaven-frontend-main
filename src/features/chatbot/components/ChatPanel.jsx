@@ -2,8 +2,16 @@ import { Send, X } from "lucide-react";
 import useScrollToEnd from "@/features/chatbot/hooks/useScrollToEnd";
 import ChatMessage from "./ChatMessage";
 
-const ChatPanel = ({ messages, isSending, text, setText, sendMessage, onClose }) => {
-    const endRef = useScrollToEnd(messages, isSending);
+const ChatPanel = ({
+    messages,
+    isSending,
+    draft,
+    text,
+    setText,
+    sendMessage,
+    onClose,
+}) => {
+    const endRef = useScrollToEnd(messages, isSending, draft);
 
     return (
         <section
@@ -23,7 +31,13 @@ const ChatPanel = ({ messages, isSending, text, setText, sendMessage, onClose })
                 {messages.map((message, index) => (
                     <ChatMessage key={index} message={message} />
                 ))}
-                {isSending && <p className="text-sm text-gray-500">Typing...</p>}
+                {/* Screen readers announce the finished message, not each piece. */}
+                {draft && (
+                    <div aria-hidden="true">
+                        <ChatMessage message={{ from: "bot", text: draft }} />
+                    </div>
+                )}
+                {isSending && !draft && <p className="text-sm text-gray-500">Typing...</p>}
                 <div ref={endRef} />
             </div>
             <form onSubmit={sendMessage} className="flex gap-2 border-t p-3">

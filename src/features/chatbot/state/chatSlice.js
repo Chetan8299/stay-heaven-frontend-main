@@ -8,6 +8,7 @@ const chatSlice = createSlice({
     initialState: {
         isOpen: false,
         isSending: false,
+        draft: "", // the reply being written
         messages: [{ from: "bot", text: GREETING }],
     },
     reducers: {
@@ -17,12 +18,17 @@ const chatSlice = createSlice({
         setSending: (state, action) => {
             state.isSending = action.payload;
         },
+        setDraft: (state, action) => {
+            state.draft = action.payload;
+        },
+        // A finished message replaces the draft.
         addMessage: (state, action) => {
             state.messages.push(action.payload);
+            state.draft = "";
         },
     },
 });
 
-export const { setOpen, setSending, addMessage } = chatSlice.actions;
+export const { setOpen, setSending, setDraft, addMessage } = chatSlice.actions;
 
 export default chatSlice.reducer;

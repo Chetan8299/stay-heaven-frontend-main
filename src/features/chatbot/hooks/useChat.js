@@ -3,13 +3,18 @@ import { useDispatch, useSelector } from "react-redux";
 import * as chatService from "@/features/chatbot/services/chatService";
 import openCheckout from "@/features/bookings/lib/openCheckout";
 import toCheckout from "@/features/chatbot/lib/toCheckout";
-import { addMessage, setOpen, setSending } from "@/features/chatbot/state/chatSlice";
+import {
+    addMessage,
+    setDraft,
+    setOpen,
+    setSending,
+} from "@/features/chatbot/state/chatSlice";
 import useAction from "@/shared/hooks/useAction";
 import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useChat() {
     const { isLoggedIn, userData: user } = useSelector((state) => state.user);
-    const { isOpen, isSending, messages } = useSelector((state) => state.chat);
+    const { isOpen, isSending, draft, messages } = useSelector((state) => state.chat);
     const [text, setText] = useState("");
     const dispatch = useDispatch();
     const run = useAction();
@@ -33,8 +38,9 @@ export default function useChat() {
         say("user", message);
         setText("");
         dispatch(setSending(true));
+        const showDraft = (draftText) => dispatch(setDraft(draftText));
         const replied = await run(async () =>
-            say("bot", await chatService.sendMessage(message)),
+            say("bot", await chatService.sendMessage(message, showDraft)),
         );
         if (!replied) say("bot", "Sorry, I couldn't reply just now. Please try again.");
         dispatch(setSending(false));
@@ -44,6 +50,7 @@ export default function useChat() {
         isLoggedIn,
         isOpen,
         isSending,
+        draft,
         messages,
         text,
         setText,

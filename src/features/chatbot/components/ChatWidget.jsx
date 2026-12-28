@@ -7,6 +7,7 @@ const ChatWidget = () => {
         isLoggedIn,
         isOpen,
         isSending,
+        draft,
         messages,
         text,
         setText,
@@ -34,6 +35,7 @@ const ChatWidget = () => {
         <ChatPanel
             messages={messages}
             isSending={isSending}
+            draft={draft}
             text={text}
             setText={setText}
             sendMessage={sendMessage}
