@@ -1,0 +1,4 @@
+.sh-become-seller { background: var(--mango); min-height: 90vh; }
+.sh-become-seller .sh-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px clamp(24px, 5vw, 80px); align-items: start; }
+.sh-become-seller h1 { font-size: clamp(44px, 6vw, 96px); }
+.sh-become-seller .sh-lead { margin-top: 18px; max-width: 36ch; }

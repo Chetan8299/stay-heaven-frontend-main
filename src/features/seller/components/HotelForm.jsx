@@ -1,119 +1,67 @@
-import { IoMdClose } from "react-icons/io";
-import FacilityCheckboxes from "@/features/hotels/components/FacilityCheckboxes";
-import {
-    CheckboxContainer,
-    CheckboxLabel,
-    CloseButton,
-    HiddenCheckbox,
-    Input,
-    Label,
-    Popup,
-    PopupOverlay,
-    ScrollablePopupContent,
-    SubmitButton,
-} from "./HotelForm.styles";
+import FacilitySwitches from "@/features/hotels/components/FacilitySwitches";
+import HotelImages from "@/features/seller/components/HotelImages";
+import FileField from "@/shared/components/FileField";
+import TextField from "@/shared/components/TextField";
+import "./HotelForm.css";
 
-const PICK_BUTTON = "flex border-green-500 border-2 w-fit px-2 py-1 rounded-md gap-2";
-
-/** Fields shared by creating and editing a hotel. form comes from useHotelForm. */
-const HotelForm = ({
-    form,
-    onClose,
-    priceLabel,
-    imagesLabel,
-    pdfLabel,
-    submitLabel,
-    children,
-}) => {
-    const field = (name, label, type = "text") => (
-        <>
-            <Label>{label}</Label>
-            <Input
-                type={type}
-                name={name}
-                value={form.details[name]}
-                onChange={form.handleDetailChange}
-            />
-        </>
-    );
+/** The fields for adding and editing a hotel. form comes from useHotelForm. */
+const HotelForm = ({ form, pdfLabel, submitLabel, children }) => {
+    const field = (name) => ({
+        id: `hotel-${name}`,
+        name,
+        required: true,
+        value: form.details[name],
+        onChange: form.handleDetailChange,
+    });
 
     return (
-        <PopupOverlay>
-            <Popup>
-                <CloseButton onClick={onClose}>✖</CloseButton>
-                <ScrollablePopupContent>
-                    <input
-                        className="hidden"
-                        ref={form.imageInputRef}
-                        onChange={form.addImages}
-                        type="file"
-                        accept="image/*"
-                        multiple
-                    />
-                    {form.images.length > 0 && (
-                        <div className="flex gap-2 ">
-                            {form.images.map(({ url }, index) => (
-                                <div key={url} className="relative">
-                                    <img
-                                        src={url}
-                                        alt={`Preview ${index}`}
-                                        className="h-[100px] w-[100px] rounded-md relative"
-                                    />
-                                    <button
-                                        onClick={() => form.removeImage(index)}
-                                        className="absolute -top-2 -right-2 bg-green-500/60 text-white rounded-full   p-1"
-                                    >
-                                        <IoMdClose />
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    <button
-                        style={{ opacity: form.canAddImages ? "1" : "0.2" }}
-                        onClick={form.chooseImages}
-                        className={PICK_BUTTON}
-                    >
-                        {imagesLabel}
-                    </button>
-                    {field("title", "Hotel Title")}
-                    {field("description", "Description")}
-                    {field("maxGuests", "Max Guests Per Room", "number")}
-                    {field("price", priceLabel, "number")}
-                    {field("address", "Address")}
-                    {field("city", "City")}
-                    {field("state", "State")}
-                    {field("pinCode", "Pin Code")}
-                    <FacilityCheckboxes
-                        styles={{ CheckboxContainer, CheckboxLabel, HiddenCheckbox }}
-                        isChecked={(name) => form.details.facilities.includes(name)}
-                        onChange={(e) => form.toggleFacility(e.target.name)}
-                        iconSize={28}
-                    />
-                    <input
-                        className="hidden"
-                        ref={form.pdfInputRef}
-                        onChange={form.attachPdf}
-                        type="file"
-                        accept="application/pdf"
-                    />
-                    <button onClick={form.choosePdf} className={PICK_BUTTON}>
-                        {pdfLabel}
-                    </button>
-                    {form.pdfError && <p className="text-red-500">{form.pdfError}</p>}
-                    {form.pdfFile && (
-                        <p className="text-green-500">PDF: {form.pdfFile.name}</p>
-                    )}
-                    {children}
-                    <SubmitButton
-                        onClick={form.handleSubmit}
-                        disabled={form.isSubmitting}
-                    >
-                        {submitLabel}
-                    </SubmitButton>
-                </ScrollablePopupContent>
-            </Popup>
-        </PopupOverlay>
+        <form className="sh-hotel-form" onSubmit={form.handleSubmit}>
+            <HotelImages {...form} />
+            <TextField label="Hotel name" {...field("title")} />
+            <div className="sh-field">
+                <label htmlFor="hotel-description">Description</label>
+                <textarea rows={4} {...field("description")} />
+            </div>
+            <div className="sh-hotel-pairs">
+                <TextField
+                    label="Price per night (₹)"
+                    type="number"
+                    min={1}
+                    {...field("price")}
+                >
+                    <span className="sh-hint">We keep 5% of each booking.</span>
+                </TextField>
+                <TextField
+                    label="Guests per room"
+                    type="number"
+                    min={1}
+                    {...field("maxGuests")}
+                />
+            </div>
+            <TextField label="Address" {...field("address")} />
+            <div className="sh-hotel-pairs">
+                <TextField label="City" {...field("city")} />
+                <TextField label="State" {...field("state")} />
+                <TextField label="PIN code" inputMode="numeric" {...field("pinCode")} />
+            </div>
+            <fieldset>
+                <legend>What&apos;s in the hotel</legend>
+                <FacilitySwitches
+                    isOn={(name) => form.details.facilities.includes(name)}
+                    onToggle={form.toggleFacility}
+                />
+            </fieldset>
+            <FileField label={pdfLabel} file={form.pdfFile} onChange={form.attachPdf} />
+            {children}
+            {form.pdfError && (
+                <p className="sh-problem" role="alert">
+                    {form.pdfError}
+                </p>
+            )}
+            <button className="sh-btn" disabled={form.isSubmitting}>
+                {form.isSubmitting ? "Saving..." : submitLabel}
+            </button>
+        </form>
     );
 };
 

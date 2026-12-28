@@ -1,30 +1,23 @@
-import { Link } from "react-router-dom";
+import HotelForm from "@/features/seller/components/HotelForm";
 import useEditHotel from "@/features/seller/hooks/useEditHotel";
-import HotelForm from "./HotelForm";
+import Dialog from "@/shared/components/Dialog";
+import DocumentLink from "@/shared/components/DocumentLink";
 
 const EditHotel = ({ hotel, onClose }) => {
     const form = useEditHotel(hotel, onClose);
 
     return (
-        <HotelForm
-            form={form}
-            onClose={onClose}
-            priceLabel="Price: (in INR)"
-            imagesLabel={
-                <>
-                    <img src="/Attach.svg" alt="" />
-                    Attach
-                </>
-            }
-            pdfLabel="Update Hotel Document"
-            submitLabel="Edit"
-        >
-            <Link target="_blank" to={`${hotel.pdf}`}>
-                <button className="px-3 py-1 bg-zinc-200 rounded-md hover:bg-zinc-300 transition-colors">
-                    Preview Hotel Document
-                </button>
-            </Link>
-        </HotelForm>
+        <Dialog title={`Edit ${hotel.title}`} onClose={onClose}>
+            <HotelForm
+                form={form}
+                pdfLabel="Replace document"
+                submitLabel="Save changes"
+            >
+                <p>
+                    <DocumentLink url={hotel.pdf}>current document</DocumentLink>
+                </p>
+            </HotelForm>
+        </Dialog>
     );
 };
 

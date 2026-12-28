@@ -14,6 +14,6 @@ export default function useEditHotel(hotel, onClose) {
                 ),
             }),
         onSaved: onClose,
-        successMessage: "Hotel Edited Successfully",
+        successMessage: "Hotel saved",
     });
 }

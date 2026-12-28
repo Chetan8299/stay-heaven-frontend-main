@@ -1,59 +1,67 @@
-import SellerHotelRow from "@/features/seller/components/SellerHotelRow";
+import DataTable from "@/shared/components/DataTable";
+import DocumentLink from "@/shared/components/DocumentLink";
+import StatusTag from "@/shared/components/StatusTag";
+import { formatAmount } from "@/shared/lib/format";
 
-const SellerHotelsTable = ({ hotels, onEdit, onUndoDelete, onDelete }) => (
-    <div className="ml-4 overflow-x-auto shadow-md rounded-lg max-md:ml-[-.4rem]  mr-2">
-        <table className="w-[77vw] divide-y divide-brown-300 border border-brown-200 rounded-lg overflow-hidden">
-            <thead className="bg-emerald-500 text-white">
-                <tr>
-                    <th
-                        scope="col"
-                        className="py-4 pl-4 pr-3 text-left text-sm font-semibold text-white"
+const SellerHotelsTable = ({ hotels, onEdit, onUndoDelete, onDelete, empty }) => {
+    const columns = [
+        {
+            header: "Hotel",
+            cell: (hotel) => (
+                <>
+                    <strong>{hotel.title}</strong>
+                    <small>
+                        {hotel.city}, {hotel.state}
+                    </small>
+                </>
+            ),
+        },
+        { header: "Per night", cell: (hotel) => `₹${formatAmount(hotel.price)}` },
+        { header: "Revenue", cell: (hotel) => `₹${formatAmount(hotel.revenue)}` },
+        {
+            header: "Status",
+            cell: (hotel) => <StatusTag status={hotel.approvalStatus} />,
+        },
+        {
+            header: "Papers",
+            cell: (hotel) => <DocumentLink url={hotel.pdf}>document</DocumentLink>,
+        },
+        {
+            header: "Change",
+            cell: (hotel) => (
+                <div className="sh-row-actions">
+                    <button
+                        type="button"
+                        className="sh-btn"
+                        onClick={() => onEdit(hotel)}
                     >
-                        S.No.
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold text-white">
-                        Hotel Name
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Price
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        City
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        State
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Revenue
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Details
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Document
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Status
-                    </th>
-                    <th className="py-4 px-4 text-center text-sm font-semibold ">
-                        Delete
-                    </th>
-                </tr>
-            </thead>
-            <tbody className="divide-y divide-emerald-200 bg-emerald-50">
-                {hotels.map((hotel, index) => (
-                    <SellerHotelRow
-                        key={hotel._id}
-                        index={index}
-                        hotel={hotel}
-                        onEdit={onEdit}
-                        onUndoDelete={onUndoDelete}
-                        onDelete={onDelete}
-                    />
-                ))}
-            </tbody>
-        </table>
-    </div>
-);
+                        Edit
+                    </button>
+                    {hotel.deleted ? (
+                        <button
+                            type="button"
+                            className="sh-btn sh-btn-pink"
+                            onClick={() => onUndoDelete(hotel._id)}
+                        >
+                            Keep hotel
+                        </button>
+                    ) : (
+                        <button
+                            type="button"
+                            className="sh-btn sh-btn-pink"
+                            onClick={() => onDelete(hotel._id)}
+                        >
+                            Delete
+                        </button>
+                    )}
+                </div>
+            ),
+        },
+    ];
+
+    return (
+        <DataTable label="Your hotels" columns={columns} rows={hotels} empty={empty} />
+    );
+};
 
 export default SellerHotelsTable;

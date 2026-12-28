@@ -38,12 +38,8 @@ export default function useSellerHotels() {
     });
 
     useLiveEvent("hotel_is_approved", ({ hotel }) => dispatch(updateHotel(hotel)));
-    useLiveEvent("hotel_delete_req_sent", ({ hotel }) =>
-        dispatch(updateHotel(hotel)),
-    );
-    useLiveEvent("delete_request_undone", ({ hotel }) =>
-        dispatch(updateHotel(hotel)),
-    );
+    useLiveEvent("hotel_delete_req_sent", ({ hotel }) => dispatch(updateHotel(hotel)));
+    useLiveEvent("delete_request_undone", ({ hotel }) => dispatch(updateHotel(hotel)));
     useLiveEvent("hotel_is_edited", (hotel) => dispatch(updateHotel(hotel)));
     useLiveEvent("hotel_deleted", (id) => dispatch(removeHotel(id)));
 
@@ -52,7 +48,7 @@ export default function useSellerHotels() {
         const reason = new FormData(e.target).get("reason");
         const sent = await run(
             () => requestHotelDeletion(deleteId, reason),
-            "Hotel Delete Request Submitted Successfully",
+            "Delete request sent",
         );
         if (sent) setDeleteId(null);
     };
@@ -66,10 +62,6 @@ export default function useSellerHotels() {
         deleteId,
         setDeleteId,
         requestDelete,
-        undoDelete: (id) =>
-            run(
-                () => undoHotelDeletion(id),
-                "Hotel Deleted Request Undone Successfully",
-            ),
+        undoDelete: (id) => run(() => undoHotelDeletion(id), "Your hotel stays"),
     };
 }

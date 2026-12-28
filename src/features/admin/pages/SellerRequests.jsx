@@ -1,23 +1,32 @@
+import { userColumns } from "@/features/admin/components/userColumns";
 import useSellerRequests from "@/features/admin/hooks/useSellerRequests";
-import SellerRequestsTable from "@/features/admin/components/SellerRequestsTable";
-import Preloader from "@/shared/components/Preloader";
+import DashboardPage from "@/shared/components/DashboardPage";
+import DataTable from "@/shared/components/DataTable";
+import DecisionButtons from "@/shared/components/DecisionButtons";
 
 const SellerRequests = () => {
     const { isLoading, users, approveSeller, rejectSeller } = useSellerRequests();
 
-    if (isLoading) return <Preloader />;
-
     return (
-        <div className="mt-10 px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold mb-6 text-emerald-900 max-md:text-2xl max-sm:text-xl max-md:text-center">
-                Seller Requests
-            </h1>
-            <SellerRequestsTable
-                users={users}
-                approveSeller={approveSeller}
-                rejectSeller={rejectSeller}
+        <DashboardPage title="New sellers" isLoading={isLoading}>
+            <DataTable
+                label="New sellers"
+                rows={users}
+                empty="No one is waiting to become a seller."
+                columns={[
+                    ...userColumns,
+                    {
+                        header: "Answer",
+                        cell: ({ _id }) => (
+                            <DecisionButtons
+                                onYes={() => approveSeller(_id)}
+                                onNo={() => rejectSeller(_id)}
+                            />
+                        ),
+                    },
+                ]}
             />
-        </div>
+        </DashboardPage>
     );
 };
 

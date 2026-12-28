@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { bookingStatus } from "@/features/bookings/lib/bookingStatus";
 import StayPhoto from "@/features/hotels/components/StayPhoto";
+import StatusTag from "@/shared/components/StatusTag";
 import { formatAmount, formatDay } from "@/shared/lib/format";
 import { plural } from "@/shared/lib/plural";
 
@@ -11,9 +12,10 @@ const BookingTicket = ({ booking, index }) => {
         <article className="sh-ticket">
             <StayPhoto src={hotel.images?.[0]} index={index} />
             <div className="sh-ticket-main">
-                <span className={`sh-status is-${approvalStatus}`}>
-                    {bookingStatus[approvalStatus]}
-                </span>
+                <StatusTag
+                    status={approvalStatus}
+                    label={bookingStatus[approvalStatus]}
+                />
                 <h2>{hotel.title}</h2>
                 <p className="sh-lead">
                     {formatDay(booking.checkin)} to {formatDay(booking.checkout)}

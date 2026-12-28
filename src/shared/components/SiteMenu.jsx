@@ -34,7 +34,7 @@ const SiteMenu = ({
                     </SectionLink>
                 ))}
             </div>
-            <div className="sh-menu-account">
+            <div className="sh-menu-account" onClick={onClose}>
                 {isLoggedIn ? (
                     <>
                         <Link to="/profile">Profile</Link>

@@ -1,24 +1,53 @@
-import useAdminHotels from "@/features/admin/hooks/useAdminHotels";
 import AdminHotelsTable from "@/features/admin/components/AdminHotelsTable";
+import useAdminHotels from "@/features/admin/hooks/useAdminHotels";
 import HotelFilterDialog from "@/features/hotels/components/HotelFilterDialog";
+import DashboardPage from "@/shared/components/DashboardPage";
 import TableToolbar from "@/shared/components/TableToolbar";
-import Preloader from "@/shared/components/Preloader";
+import { formatAmount } from "@/shared/lib/format";
 
 const AdminHotels = () => {
     const { isLoading, filters, hotels, approveHotel } = useAdminHotels();
 
-    if (isLoading) return <Preloader />;
-
     return (
-        <div className="mt-10 w-full mx-auto px-2 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold mb-6 text-emerald-900 max-md:text-2xl max-sm:text-xl max-md:text-center">
-                Hotels List
-            </h1>
-            <TableToolbar filters={filters} />
+        <DashboardPage title="Hotels" isLoading={isLoading}>
+            <TableToolbar filters={filters} placeholder="Name, city, state or owner" />
             <HotelFilterDialog filters={filters} />
-
-            <AdminHotelsTable hotels={hotels} onApprovalChange={approveHotel} />
-        </div>
+            <AdminHotelsTable
+                label="Hotels"
+                hotels={hotels}
+                empty={
+                    filters.isActive
+                        ? "Nothing matches your search or filters."
+                        : "No hotels yet."
+                }
+                columns={[
+                    {
+                        header: "Revenue",
+                        cell: (hotel) => `₹${formatAmount(hotel.revenue ?? 0)}`,
+                    },
+                    {
+                        header: "Status",
+                        cell: (hotel) => (
+                            <select
+                                aria-label={`Status of ${hotel.title}`}
+                                value={hotel.approvalStatus}
+                                onChange={(e) =>
+                                    approveHotel(hotel._id, e.target.value)
+                                }
+                            >
+                                {hotel.approvalStatus === "pending" && (
+                                    <option value="pending" disabled>
+                                        Waiting
+                                    </option>
+                                )}
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        ),
+                    },
+                ]}
+            />
+        </DashboardPage>
     );
 };
 

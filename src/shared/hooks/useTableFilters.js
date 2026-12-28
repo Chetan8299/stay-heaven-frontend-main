@@ -7,8 +7,12 @@ export default function useTableFilters() {
     const [draft, setDraft] = useState({}); // what is ticked in the dialog
     const [applied, setApplied] = useState({}); // what the table uses
 
+    const count = Object.keys(applied).length;
+
     return {
         isOpen,
+        count,
+        isActive: count > 0 || search !== "",
         search,
         draft,
         applied,

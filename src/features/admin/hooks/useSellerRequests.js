@@ -24,7 +24,7 @@ export default function useSellerRequests() {
     const approveSeller = async (id) => {
         const approved = await run(
             () => adminService.makeSeller(id),
-            "Seller Approved Successfully",
+            "Seller approved",
         );
         if (approved) dispatch(updateUser({ id, changes: { isCreator: true } }));
     };
@@ -32,7 +32,7 @@ export default function useSellerRequests() {
     const rejectSeller = async (id) => {
         const rejected = await run(
             () => adminService.rejectSeller(id),
-            "Seller Rejected Successfully",
+            "Seller rejected",
         );
         if (rejected) {
             dispatch(updateUser({ id, changes: { sellerRequestMade: false } }));

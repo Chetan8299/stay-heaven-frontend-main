@@ -2,24 +2,20 @@ import FilterDialog from "@/shared/components/FilterDialog";
 
 const GROUPS = [
     {
-        title: "Sort By",
+        title: "Order by",
         name: "sort",
         options: [
-            ["p-lowToHigh", "Low to High (Price)"],
-            ["p-highToLow", "High to Low (Price)"],
+            ["p-lowToHigh", "Lowest price"],
+            ["p-highToLow", "Highest price"],
+            ["r-lowToHigh", "Lowest revenue"],
+            ["r-highToLow", "Highest revenue"],
         ],
     },
     {
-        name: "sort",
-        options: [
-            ["r-lowToHigh", "Low to High (Revenue)"],
-            ["r-highToLow", "High to Low (Revenue)"],
-        ],
-    },
-    {
-        title: "Approval Status",
+        title: "Status",
         name: "status",
         options: [
+            ["pending", "Waiting"],
             ["approved", "Approved"],
             ["rejected", "Rejected"],
         ],

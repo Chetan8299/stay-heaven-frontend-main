@@ -5,7 +5,8 @@ import { toast } from "react-hot-toast";
 export default function useHandleErr() {
     const navigate = useNavigate();
 
-    const handleError = (error) => {
+    /** fallback is shown when the server gave no reason a user could read. */
+    const handleError = (error, fallback) => {
         const err = error?.response?.data?.message;
         if (err === "jwt expired") {
             navigate("/login");
@@ -53,6 +54,8 @@ export default function useHandleErr() {
         } else if (err && error.response.status !== 500) {
             // Messages the server wrote for users, such as OTP or permission errors.
             toast.error(err);
+        } else if (fallback) {
+            toast.error(fallback);
         }
     };
 

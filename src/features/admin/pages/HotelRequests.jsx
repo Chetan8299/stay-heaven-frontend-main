@@ -1,19 +1,30 @@
+import AdminHotelsTable from "@/features/admin/components/AdminHotelsTable";
 import useHotelRequests from "@/features/admin/hooks/useHotelRequests";
-import HotelRequestsTable from "@/features/admin/components/HotelRequestsTable";
-import Preloader from "@/shared/components/Preloader";
+import DashboardPage from "@/shared/components/DashboardPage";
+import DecisionButtons from "@/shared/components/DecisionButtons";
 
 const HotelRequests = () => {
     const { isLoading, hotels, approveHotel } = useHotelRequests();
 
-    if (isLoading) return <Preloader />;
-
     return (
-        <div className="mt-10 px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold mb-6 text-emerald-900 max-md:text-2xl max-sm:text-xl max-md:text-center">
-                Hotels Request
-            </h1>
-            <HotelRequestsTable hotels={hotels} approveHotel={approveHotel} />
-        </div>
+        <DashboardPage title="New hotels" isLoading={isLoading}>
+            <AdminHotelsTable
+                label="New hotels"
+                hotels={hotels}
+                empty="No new hotels to check."
+                columns={[
+                    {
+                        header: "Answer",
+                        cell: ({ _id }) => (
+                            <DecisionButtons
+                                onYes={() => approveHotel(_id, "approved")}
+                                onNo={() => approveHotel(_id, "rejected")}
+                            />
+                        ),
+                    },
+                ]}
+            />
+        </DashboardPage>
     );
 };
 

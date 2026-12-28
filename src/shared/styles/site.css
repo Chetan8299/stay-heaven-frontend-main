@@ -52,6 +52,30 @@ html.lenis { height: auto; }
 .sh-otp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; margin-top: 6px; }
 .sh-verified { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 800; }
 
+.sh-status { display: inline-block; padding: 5px 14px; border-radius: 12px; background: var(--mango); font-weight: 700; }
+.sh-status.is-confirmed, .sh-status.is-approved { background: #0c7a5c; color: #fff; }
+.sh-status.is-cancelled, .sh-status.is-rejected { background: var(--ink); color: var(--white); }
+.sh-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; overflow-wrap: anywhere; }
+.sh-file label:focus-within, .sh-chip:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sh-problem { color: #a3200a; font-weight: 700; }
+.sh-hint { font-size: 15px; font-weight: 500; }
+
+/* Dialogs */
+.sh-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: #3b0a20cc; overflow-y: auto; }
+.sh-dialog { width: min(760px, 100%); background: var(--mango); border-radius: 36px; padding: clamp(18px, 3vw, 34px); }
+.sh-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.sh-dialog h2 { font-size: clamp(28px, 4vw, 44px); overflow-wrap: anywhere; min-width: 0; }
+.sh-dialog form { display: grid; gap: 14px; justify-items: start; }
+.sh-dialog .sh-actions { margin-top: 8px; }
+.sh-dialog .sh-photo { height: 220px; aspect-ratio: auto; margin-bottom: 18px; }
+.sh-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.sh-choices legend { font-family: var(--fat); font-size: 21px; margin-bottom: 8px; }
+.sh-choices .sh-chip { display: inline-flex; align-items: center; background-color: var(--white); }
+.sh-choices .sh-chip:has(:checked) { background-color: var(--ink); color: var(--white); }
+.sh-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin-bottom: 20px; }
+.sh-facts dt { font-weight: 600; }
+.sh-facts dd { font-weight: 700; overflow-wrap: anywhere; user-select: text; }
+
 /* Header and menu */
 .sh-top { position: fixed; z-index: 30; inset: 16px 0 auto; padding: 0 max(2.6vw, 16px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; pointer-events: none; }
 .sh-top > * { pointer-events: auto; }

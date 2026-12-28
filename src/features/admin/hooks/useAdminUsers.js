@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { addUser, setUsers, updateUser } from "@/features/admin/state/adminSlice";
 import {
     banUser,
@@ -20,16 +19,16 @@ import useTableFilters from "@/shared/hooks/useTableFilters";
 // For each yes/no column: [request, success message] to turn it on and off.
 const FLAG_ACTIONS = {
     isAdmin: {
-        on: [makeAdmin, "User Made Admin Successfully"],
-        off: [removeAdmin, "User Removed Admin Successfully"],
+        on: [makeAdmin, "Now an admin"],
+        off: [removeAdmin, "No longer an admin"],
     },
     isCreator: {
-        on: [makeSeller, "User Made Seller Successfully"],
-        off: [removeSeller, "User Removed Seller Successfully"],
+        on: [makeSeller, "Now a seller"],
+        off: [removeSeller, "No longer a seller"],
     },
     isban: {
-        on: [banUser, "User Banned Successfully"],
-        off: [unbanUser, "User Unbanned Successfully"],
+        on: [banUser, "User banned"],
+        off: [unbanUser, "Ban lifted"],
     },
 };
 
@@ -37,11 +36,10 @@ const FLAGS = Object.keys(FLAG_ACTIONS);
 
 export default function useAdminUsers() {
     const users = useSelector((state) => state.admin.users);
-    // { type: "receivedOrder" | "hotel" | "pastBooking", item }
+    // { type: "order" | "hotel", item }
     const [details, setDetails] = useState(null);
     const filters = useTableFilters();
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const run = useAction();
 
     const { isLoading } = useLoad(async () => {
@@ -73,7 +71,6 @@ export default function useAdminUsers() {
         setFlag,
         details,
         showDetails: (type, item) => item && setDetails({ type, item }),
-        openHotel: (id) => navigate(`/hotel/${id}`),
         closeDetails: () => setDetails(null),
     };
 }

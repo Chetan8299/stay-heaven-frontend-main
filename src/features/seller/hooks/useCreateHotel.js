@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { createHotel } from "@/features/hotels/services/hotelService";
+import useHotelForm from "./useHotelForm";
 
 export default function useCreateHotel() {
-    const [isFormOpen, setIsFormOpen] = useState(false);
+    const navigate = useNavigate();
 
-    return {
-        isFormOpen,
-        openForm: () => setIsFormOpen(true),
-        closeForm: () => setIsFormOpen(false),
-        createHotel,
-    };
+    return useHotelForm({
+        onSave: createHotel,
+        onSaved: () => navigate("/seller/hotels"),
+        successMessage: "Hotel added",
+    });
 }

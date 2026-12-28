@@ -14,7 +14,7 @@ export default function useAction() {
             if (successMessage) toast.success(successMessage);
             return true;
         } catch (error) {
-            handleError(error);
+            handleError(error, "Something went wrong. Please try again.");
             return false;
         }
     };

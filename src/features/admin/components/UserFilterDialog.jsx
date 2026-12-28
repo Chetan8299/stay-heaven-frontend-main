@@ -2,26 +2,26 @@ import FilterDialog from "@/shared/components/FilterDialog";
 
 const GROUPS = [
     {
-        title: "Admin Status",
+        title: "Admins",
         name: "isAdmin",
         options: [
-            ["false", "Not Admin"],
-            ["true", "Is Admin"],
+            ["false", "Not an admin"],
+            ["true", "Admin"],
         ],
     },
     {
-        title: "Seller Status",
+        title: "Sellers",
         name: "isCreator",
         options: [
-            ["false", "Not Seller"],
-            ["true", "Is Seller"],
+            ["false", "Not a seller"],
+            ["true", "Seller"],
         ],
     },
     {
-        title: "Ban Status",
+        title: "Bans",
         name: "isban",
         options: [
-            ["false", "Not Banned"],
+            ["false", "Not banned"],
             ["true", "Banned"],
         ],
     },

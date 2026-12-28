@@ -1,52 +1,37 @@
+import BookingBreakdown from "@/features/bookings/components/BookingBreakdown";
 import useSellerDashboard from "@/features/seller/hooks/useSellerDashboard";
-import { motion } from "framer-motion";
-import SellerBookingOverview from "@/features/seller/components/SellerBookingOverview";
-import SellerDurationSelect from "@/features/seller/components/SellerDurationSelect";
-import SellerStats from "@/features/seller/components/SellerStats";
-import Preloader from "@/shared/components/Preloader";
+import DashboardPage from "@/shared/components/DashboardPage";
+import DurationSelect from "@/shared/components/DurationSelect";
+import Stats from "@/shared/components/Stats";
+import { formatAmount } from "@/shared/lib/format";
 
 const SellerDashboard = () => {
-    const {
-        isLoading,
-        duration,
-        changeDuration,
-        isMobile,
-        revenue,
-        hotels,
-        confirmedBookings,
-        inprogressBookings,
-        cancelledBookings,
-    } = useSellerDashboard();
-
-    if (isLoading) return <Preloader />;
+    const dashboard = useSellerDashboard();
 
     return (
-        <div className="sell mt-12 w-full h-fit px-5 md:px-10">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10">
-                <motion.h1
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-2xl md:text-3xl font-semibold text-gray-800 mb-4 md:mb-0"
-                >
-                    Hi, Welcome Back 👋
-                </motion.h1>
-                <SellerDurationSelect duration={duration} onChange={changeDuration} />
-            </div>
-
-            <SellerStats
-                isMobile={isMobile}
-                revenue={revenue}
-                hotels={hotels}
-                confirmedBookings={confirmedBookings}
+        <DashboardPage
+            title="Dashboard"
+            isLoading={dashboard.isLoading}
+            actions={
+                <DurationSelect
+                    duration={dashboard.duration}
+                    onChange={dashboard.changeDuration}
+                />
+            }
+        >
+            <Stats
+                items={[
+                    ["Revenue", `₹${formatAmount(dashboard.revenue)}`],
+                    ["Hotels", dashboard.hotels],
+                    ["Confirmed bookings", dashboard.confirmedBookings],
+                ]}
             />
-
-            <SellerBookingOverview
-                inprogressBookings={inprogressBookings}
-                confirmedBookings={confirmedBookings}
-                cancelledBookings={cancelledBookings}
+            <BookingBreakdown
+                waiting={dashboard.inprogressBookings}
+                confirmed={dashboard.confirmedBookings}
+                cancelled={dashboard.cancelledBookings}
             />
-        </div>
+        </DashboardPage>
     );
 };
 

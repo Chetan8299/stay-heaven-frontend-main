@@ -32,8 +32,8 @@ export default function useAdminHotelList() {
         const saved = await run(() => setHotelApproval(id, approvalStatus));
         if (!saved) return;
         dispatch(updateHotel({ id, changes: { approvalStatus } }));
-        if (approvalStatus === "approved") toast.success("Hotel Approved Successfully");
-        else toast.error("Hotel Rejected Successfully");
+        if (approvalStatus === "approved") toast.success("Hotel approved");
+        else toast.success("Hotel rejected");
     };
 
     return { isLoading, hotels, approveHotel };

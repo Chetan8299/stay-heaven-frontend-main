@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setDashboard } from "@/features/admin/state/adminSlice";
 import { getDashboard } from "@/features/admin/services/adminService";
+import { platformFee } from "@/features/bookings/lib/fees";
 import useLoad from "@/shared/hooks/useLoad";
-
-const PROFIT_SHARE = 0.05;
 
 export default function useAdminDashboard() {
     const { orders, userCount } = useSelector((state) => state.admin.dashboard);
@@ -30,7 +29,7 @@ export default function useAdminDashboard() {
         stats: {
             bookings: orders.length,
             total,
-            profit: PROFIT_SHARE * total,
+            profit: platformFee(total),
             users: userCount,
         },
         pendingOrders: countByStatus("in-progress"),

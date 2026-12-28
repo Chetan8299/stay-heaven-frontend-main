@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import checkPdf from "@/shared/lib/checkPdf";
 import uploadFile from "@/shared/services/uploadFile";
@@ -16,7 +16,7 @@ const NEW_HOTEL = {
     city: "",
     state: "",
     pinCode: "",
-    price: 0,
+    price: "",
     pdf: "",
 };
 
@@ -36,8 +36,6 @@ export default function useHotelForm({
     const [pdfFile, setPdfFile] = useState(null);
     const [pdfError, setPdfError] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const imageInputRef = useRef(null);
-    const pdfInputRef = useRef(null);
     const run = useAction();
 
     const toggleFacility = (name) =>
@@ -50,8 +48,9 @@ export default function useHotelForm({
 
     const addImages = (e) => {
         const files = Array.from(e.target.files);
+        e.target.value = ""; // so a removed photo can be picked again
         if (files.length + images.length > MAX_IMAGES) {
-            toast.error(`You can only upload a maximum of ${MAX_IMAGES} images.`);
+            toast.error(`A hotel can have up to ${MAX_IMAGES} photos`);
             return;
         }
         const added = files.map((file) => ({ file, url: URL.createObjectURL(file) }));
@@ -60,12 +59,18 @@ export default function useHotelForm({
 
     const attachPdf = (e) => {
         const file = e.target.files[0];
+        if (!file) return; // closed the file window without choosing
         const problem = checkPdf(file);
         setPdfError(problem);
         setPdfFile(problem ? null : file);
     };
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!pdfFile && !details.pdf) {
+            setPdfError("Please attach the hotel's documents.");
+            return;
+        }
         setIsSubmitting(true);
         const saved = await run(async () => {
             const urls = [];
@@ -85,15 +90,9 @@ export default function useHotelForm({
             setDetails((prev) => ({ ...prev, [name]: value })),
         toggleFacility,
         images,
-        imageInputRef,
         canAddImages: images.length < MAX_IMAGES,
-        chooseImages: () => {
-            if (images.length < MAX_IMAGES) imageInputRef.current.click();
-        },
         addImages,
         removeImage: (index) => setImages((prev) => prev.filter((_, i) => i !== index)),
-        pdfInputRef,
-        choosePdf: () => pdfInputRef.current.click(),
         attachPdf,
         pdfFile,
         pdfError,

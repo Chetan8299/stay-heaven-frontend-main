@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 import { updateUser } from "@/features/auth/state/userSlice";
 import { requestSellerAccess } from "@/features/seller/services/sellerService";
 import checkPdf from "@/shared/lib/checkPdf";
@@ -9,12 +8,12 @@ import useAction from "@/shared/hooks/useAction";
 import useLiveEvent from "@/shared/hooks/useLiveEvent";
 
 export default function useBecomeSeller() {
-    const user = useSelector((state) => state.user.userData);
+    const { isLoggedIn, userData: user } = useSelector((state) => state.user);
     const [aadharFile, setAadharFile] = useState(null);
     const [panFile, setPanFile] = useState(null);
     const [error, setError] = useState(null);
+    const [isSending, setIsSending] = useState(false);
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const run = useAction();
 
     const updateRequest = ({ seller }) => {
@@ -23,12 +22,10 @@ export default function useBecomeSeller() {
     };
     useLiveEvent("rejected_seller", updateRequest);
     useLiveEvent("seller_request_made", updateRequest);
-    useLiveEvent("seller_made", ({ seller }) => {
-        if (seller._id === user._id) navigate("/");
-    });
 
     const attach = (setFile) => (e) => {
         const file = e.target.files[0];
+        if (!file) return; // closed the file window without choosing
         const problem = checkPdf(file);
         setError(problem);
         setFile(problem ? null : file);
@@ -39,19 +36,25 @@ export default function useBecomeSeller() {
         setError(null);
         const address = new FormData(e.target).get("address");
         if (!aadharFile || !panFile) {
-            setError("Both Aadhar and Pan PDF files are required.");
+            setError("Please attach both documents.");
             return;
         }
+        setIsSending(true);
         const sent = await run(async () => {
             const aadhaar = await uploadFile(aadharFile);
             const pan = await uploadFile(panFile);
             await requestSellerAccess({ address, aadhaar, pan });
         });
+        setIsSending(false);
         if (sent) dispatch(updateUser({ sellerRequestMade: true }));
-        else setError("Failed to submit the form. Please try again.");
     };
 
     return {
+        isLoggedIn,
+        isSeller: user.isCreator,
+        isSending,
+        aadharFile,
+        panFile,
         sellerRequestMade: user.sellerRequestMade,
         error,
         attachAadhar: attach(setAadharFile),
