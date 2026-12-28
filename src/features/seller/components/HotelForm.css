@@ -1,4 +1,4 @@
-.sh-hotel-form { display: grid; gap: 18px; width: 100%; max-width: 820px; }
+.sh .sh-hotel-form { justify-items: stretch; display: grid; gap: 18px; width: 100%; max-width: 820px; }
 .sh-card .sh-field :is(input, textarea) { background: #ffe3ee; }
 .sh-hotel-form > .sh-btn { justify-self: start; }
 .sh-hotel-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 18px; width: 100%; align-items: start; }

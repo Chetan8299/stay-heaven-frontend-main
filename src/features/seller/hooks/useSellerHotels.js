@@ -16,14 +16,6 @@ import useLoad from "@/shared/hooks/useLoad";
 import useLiveEvent from "@/shared/hooks/useLiveEvent";
 import useTableFilters from "@/shared/hooks/useTableFilters";
 
-const addRevenue = (hotels, orders) =>
-    hotels.map((hotel) => ({
-        ...hotel,
-        revenue: orders
-            .filter((order) => order.hotel._id === hotel._id)
-            .reduce((sum, order) => sum + order.amount, 0),
-    }));
-
 export default function useSellerHotels() {
     const hotels = useSelector((state) => state.seller.hotels);
     const [hotelToEdit, setHotelToEdit] = useState(null);
@@ -34,7 +26,7 @@ export default function useSellerHotels() {
 
     const { isLoading } = useLoad(async () => {
         const user = await getCurrentUser();
-        dispatch(setHotels(addRevenue(user.myCreatedPlaces, user.receivedOrders)));
+        dispatch(setHotels(user.myCreatedPlaces));
     });
 
     useLiveEvent("hotel_is_approved", ({ hotel }) => dispatch(updateHotel(hotel)));

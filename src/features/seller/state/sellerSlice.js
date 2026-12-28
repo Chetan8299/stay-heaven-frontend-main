@@ -13,7 +13,7 @@ const sellerSlice = createSlice({
         setHotels: (state, action) => {
             state.hotels = action.payload;
         },
-        /** Updates a hotel we have, keeping its revenue. Ignores other hotels. */
+        /** Updates a hotel we have. Ignores other hotels. */
         updateHotel: (state, action) => {
             const hotel = state.hotels.find(({ _id }) => _id === action.payload._id);
             if (hotel) Object.assign(hotel, action.payload);

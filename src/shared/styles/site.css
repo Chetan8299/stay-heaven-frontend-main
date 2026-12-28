@@ -66,6 +66,7 @@ html.lenis { height: auto; }
 .sh-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .sh-dialog h2 { font-size: clamp(28px, 4vw, 44px); overflow-wrap: anywhere; min-width: 0; }
 .sh-dialog form { display: grid; gap: 14px; justify-items: start; }
+html:has(.sh-overlay) { overflow: hidden; }
 .sh-dialog .sh-actions { margin-top: 8px; }
 .sh-dialog .sh-photo { height: 220px; aspect-ratio: auto; margin-bottom: 18px; }
 .sh-choices { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -65,4 +65,7 @@
   .sh-desk { grid-template-columns: minmax(0, 1fr); padding-top: 82px; }
   .sh-desk-nav { position: static; display: flex; overflow-x: auto; margin-inline: calc(-1 * max(2.6vw, 16px)); padding: 6px max(2.6vw, 16px); }
   .sh-desk-nav .sh-chip { flex: none; }
+  /* It scrolls sideways; the cut-off link shows that there is more. */
+  .sh-desk-nav { scrollbar-width: none !important; }
+  .sh-desk-nav::-webkit-scrollbar { display: none; }
 }
